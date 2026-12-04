@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <script>document.documentElement.classList.add('js');</script>
+<!-- Restore the saved theme before first paint to avoid a flash of light mode -->
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+})();
+</script>
+<!-- Meta tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>LiteMonitor：2 MB 的 Windows 硬件监控小工具，桌面、任务栏、浏览器都能看</title>
+<meta name="description" content="记录学习、折腾与生活。">
+<meta name="keywords" content="">
+<meta name="author" content="北窗听雨">
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+<!-- Open Graph tags -->
+<meta property="og:title" content="LiteMonitor：2 MB 的 Windows 硬件监控小工具，桌面、任务栏、浏览器都能看">
+<meta property="og:description" content="记录学习、折腾与生活。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://example.com/2026/12/04/LiteMonitor-2MB%E7%9A%84Windows%E7%A1%AC%E4%BB%B6%E7%9B%91%E6%8E%A7%E5%B0%8F%E5%B7%A5%E5%85%B7/">
+
+<!-- Twitter Card tags -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LiteMonitor：2 MB 的 Windows 硬件监控小工具，桌面、任务栏、浏览器都能看">
+<meta name="twitter:description" content="记录学习、折腾与生活。">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;540;560;600;620;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<!-- Academicons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+<!-- Tailwind CSS + Design System -->
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/design.css">
+<!-- GitHubPlay theme skin (loaded last so it wins over the base theme) -->
+<link rel="stylesheet" href="/css/gp.css">
+<link rel="stylesheet" href="/css/gp_inner.css">
+
+<!-- Theme Change Script -->
+<script src="https://cdn.jsdelivr.net/npm/theme-change@2.0.2/index.js"></script>
+
+<!-- Typed -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="gp-body rc-neu-on">
+
+  <!-- GitHubPlay top bar -->
+  
+<header class="gp-topbar">
+  <label for="my-drawer" class="gp-icon-btn gp-menu-btn" aria-label="打开菜单" role="button" tabindex="0">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </label>
+
+  <a href="/" class="gp-brand" aria-label="北窗听雨">
+    <img class="gp-brand-mark gp-brand-img" src="/images/brand-avatar.jpg" alt="北窗听雨" />
+    <span class="gp-brand-text">北窗听雨</span>
+  </a>
+
+  <nav class="gp-segmented" aria-label="站点导航">
+    
+      
+      <a href="/" class="gp-seg-link is-active"
+         >
+        <span>首页</span>
+      </a>
+    
+      
+      <a href="/archives/" class="gp-seg-link "
+         >
+        <span>全部文章</span>
+      </a>
+    
+      
+      <a href="/category/system/" class="gp-seg-link "
+         >
+        <span>分类</span>
+      </a>
+    
+      
+      <a href="/shuoshuo/" class="gp-seg-link "
+         >
+        <span>随想录</span>
+      </a>
+    
+      
+      <a href="/about/" class="gp-seg-link "
+         >
+        <span>关于</span>
+      </a>
+    
+      
+      <a href="https://github.com/Impossible0105" class="gp-seg-link "
+         target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+        <span>GitHub</span>
+      </a>
+    
+  </nav>
+
+  <div class="gp-topbar-spacer"></div>
+
+  <div class="gp-topbar-actions">
+    <button type="button" class="gp-icon-btn" id="gpSearchToggle" aria-label="搜索" aria-expanded="false">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="gp-icon-btn" id="gpThemeToggle" aria-label="切换明暗主题">
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
+    
+      <a href="https://github.com/Impossible0105" class="gp-icon-btn gp-github-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+    
+  </div>
+</header>
+
+<div class="gp-search-panel" id="gpSearchPanel" hidden>
+  <div class="gp-search-inner">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="search" id="gpSearchInput" placeholder="搜索项目、文章、标签…" aria-label="站内搜索" autocomplete="off" />
+    <kbd>ESC</kbd>
+  </div>
+  <p class="gp-search-hint" id="gpSearchHint">输入关键词即时筛选页面上的卡片与文章</p>
+</div>
+
+
+  <!-- Fluid cloud: slow, heavily blurred colour blobs behind the content -->
+  
+    <div class="rc-cloud" aria-hidden="true">
+      <span class="rc-cloud-blob rc-cloud-a"></span>
+      <span class="rc-cloud-blob rc-cloud-b"></span>
+      <span class="rc-cloud-blob rc-cloud-c"></span>
+    </div>
+  
+
+  <!-- Reading progress line (top edge) + cursor spotlight (decorative) -->
+  <div class="rc-progress" aria-hidden="true"><span id="rc-progress-bar"></span></div>
+  <div class="rc-spotlight" aria-hidden="true"></div>
+
+  <!-- Sidebar for Desktop (own full-height column, left) -->
+  <aside class="rc-sidebar hidden lg:flex fixed left-0 top-0 h-screen w-80 z-40 flex-col overflow-y-auto">
+    <div class="relative h-full">
+      
+<div class="gp-side">
+  <a href="/" class="gp-side-brand">
+    <img class="gp-side-brand-mark gp-brand-img" src="/images/brand-avatar.jpg" alt="北窗听雨" />
+    <span class="gp-side-brand-copy">
+      <strong>北窗听雨</strong>
+      <span>fake it until you make it</span>
+    </span>
+  </a>
+
+  <div class="gp-side-scroll">
+    <p class="gp-side-group-title">浏览 / Browse</p>
+    <nav class="gp-side-nav">
+      <a href="/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-house"></i></span><span class="gp-side-label">首页</span></a>
+      <a href="/archives/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-layer-group"></i></span><span class="gp-side-label">全部文章</span></a>
+      <a href="/shuoshuo/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-message"></i></span><span class="gp-side-label">个人随想录</span></a>
+      <a href="/about/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-user"></i></span><span class="gp-side-label">关于我</span></a>
+      <a href="/link/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-link"></i></span><span class="gp-side-label">友情链接</span></a>
+    </nav>
+
+    <div class="gp-side-divider"></div>
+
+    <p class="gp-side-group-title">分类 / Categories</p>
+    <nav class="gp-side-nav">
+      
+        <a href="/category/system/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">⚙️</span>
+          <span class="gp-side-label">系统与效率</span>
+        </a>
+      
+        <a href="/category/learning/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">📚</span>
+          <span class="gp-side-label">学习与生活</span>
+        </a>
+      
+        <a href="/category/resources/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">🧩</span>
+          <span class="gp-side-label">资源与其他</span>
+        </a>
+      
+    </nav>
+  </div>
+
+  <div class="gp-side-bottom">
+    <div class="gp-side-social">
+      
+        <a href="https://github.com/Impossible0105" title="GitHub" aria-label="GitHub" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://space.bilibili.com/Impossible24" title="哔哩哔哩" aria-label="哔哩哔哩" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.zhihu.com/people/Impossible24" title="知乎" aria-label="知乎" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.douyin.com/user/xiangjiajun24" title="抖音" aria-label="抖音" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.xiaohongshu.com/user/profile/851977928" title="小红书" aria-label="小红书" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        </a>
+      
+        <a href="mailto:xiangjiajun24@qq.com" title="邮件" aria-label="邮件" >
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        </a>
+      
+    </div>
+    <p class="gp-side-copy">© 2026 北窗听雨</p>
+  </div>
+</div>
+
+    </div>
+
+    
+
+  </aside>
+
+  <!-- Drawer for Mobile -->
+  <div class="drawer lg:hidden">
+    <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+    <div class="drawer-content flex flex-col">
+      <!-- Mobile navbar -->
+      <div class="rc-nav w-full navbar fixed top-0 left-0 right-0 z-40">
+        <label for="my-drawer" class="rc-nav-icon" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </label>
+        <div class="flex-1 flex items-center px-3">
+          <div class="rc-nav-widget">
+  <!-- Live clock (computer time) -->
+  <div class="rc-widget-clock" title="Local time">
+    <span class="rc-widget-time rc-time">--:--</span>
+    <span class="rc-widget-date rc-date">---</span>
+  </div>
+
+  <!-- Weather chip (click to set a city) -->
+  <div class="rc-weather-wrap">
+    <button class="rc-weather" type="button" title="Weather — click to set location">
+      <span class="rc-weather-icon rc-w-icon">🌤</span>
+      <span class="rc-weather-temp rc-w-temp">--°C</span>
+      <span class="rc-weather-city rc-w-city">--</span>
+    </button>
+
+    <div class="rc-widget-pop" hidden>
+      <input class="rc-input rc-city-input" placeholder="City (e.g. Berlin)" />
+      <div class="rc-widget-pop-actions">
+        <button class="rc-btn rc-btn-accent rc-btn-sm rc-city-go" type="button">Set</button>
+        <button class="rc-btn rc-btn-ghost rc-btn-sm rc-city-auto" type="button">Auto</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar drawer panel for mobile -->
+    <div class="drawer-side z-60">
+      <label for="my-drawer" class="drawer-overlay"></label>
+      <aside class="rc-sidebar w-80 min-h-full overflow-y-auto">
+        <div class="relative h-full">
+          
+<div class="gp-side">
+  <a href="/" class="gp-side-brand">
+    <img class="gp-side-brand-mark gp-brand-img" src="/images/brand-avatar.jpg" alt="北窗听雨" />
+    <span class="gp-side-brand-copy">
+      <strong>北窗听雨</strong>
+      <span>fake it until you make it</span>
+    </span>
+  </a>
+
+  <div class="gp-side-scroll">
+    <p class="gp-side-group-title">浏览 / Browse</p>
+    <nav class="gp-side-nav">
+      <a href="/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-house"></i></span><span class="gp-side-label">首页</span></a>
+      <a href="/archives/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-layer-group"></i></span><span class="gp-side-label">全部文章</span></a>
+      <a href="/shuoshuo/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-message"></i></span><span class="gp-side-label">个人随想录</span></a>
+      <a href="/about/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-user"></i></span><span class="gp-side-label">关于我</span></a>
+      <a href="/link/" class="gp-side-link rc-sidebar-link"><span class="gp-side-icon"><i class="fa-solid fa-link"></i></span><span class="gp-side-label">友情链接</span></a>
+    </nav>
+
+    <div class="gp-side-divider"></div>
+
+    <p class="gp-side-group-title">分类 / Categories</p>
+    <nav class="gp-side-nav">
+      
+        <a href="/category/system/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">⚙️</span>
+          <span class="gp-side-label">系统与效率</span>
+        </a>
+      
+        <a href="/category/learning/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">📚</span>
+          <span class="gp-side-label">学习与生活</span>
+        </a>
+      
+        <a href="/category/resources/" class="gp-side-link rc-sidebar-link">
+          <span class="gp-side-icon">🧩</span>
+          <span class="gp-side-label">资源与其他</span>
+        </a>
+      
+    </nav>
+  </div>
+
+  <div class="gp-side-bottom">
+    <div class="gp-side-social">
+      
+        <a href="https://github.com/Impossible0105" title="GitHub" aria-label="GitHub" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://space.bilibili.com/Impossible24" title="哔哩哔哩" aria-label="哔哩哔哩" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.zhihu.com/people/Impossible24" title="知乎" aria-label="知乎" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.douyin.com/user/xiangjiajun24" title="抖音" aria-label="抖音" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+        </a>
+      
+        <a href="https://www.xiaohongshu.com/user/profile/851977928" title="小红书" aria-label="小红书" target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;>
+          <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        </a>
+      
+        <a href="mailto:xiangjiajun24@qq.com" title="邮件" aria-label="邮件" >
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        </a>
+      
+    </div>
+    <p class="gp-side-copy">© 2026 北窗听雨</p>
+  </div>
+</div>
+
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Content area for Desktop (whole-body partial swapping via Swup) -->
+  <div id="swup" class="gp-main">
+    
+
+<nav class="gp-crumb" aria-label="面包屑">
+  <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> 首页</a>
+  
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    
+      <a href="/archives/">全部文章</a>
+    
+  
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    
+      <span>LiteMonitor：2 MB 的 Windows 硬件监控小工具，桌面、任务栏、浏览器都能看</span>
+    
+  
+</nav>
+
+
+<div class="gp-post-layout">
+<article class="gp-post-main">
+
+  <!-- Post header -->
+  <header class="gp-post-head">
+    <div class="gp-post-head-top">
+      <span class="gp-post-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+      <div class="gp-post-head-copy">
+        <span class="gp-post-kicker">文章</span>
+        <h1>LiteMonitor：2 MB 的 Windows 硬件监控小工具，桌面、任务栏、浏览器都能看</h1>
+        <div class="gp-post-meta">
+          <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-04</span>
+          <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 9 分钟阅读</span>
+          
+            
+              <a href="/tags/%E8%B5%84%E6%BA%90%E5%BA%93/" class="gp-post-tag">#资源库</a>
+            
+              <a href="/tags/%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90/" class="gp-post-tag">#软件推荐</a>
+            
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="gp-post-body post-content" id="processed-content">
+    <link rel="stylesheet" href="/css/post.css">
+    <blockquote>
+<p><strong>一句话定位</strong>：解压即用、只有几 MB 的开源硬件监控工具，把 CPU、显卡、内存、磁盘、网速和 FPS 摆在桌面或任务栏上，样式还能自己改。</p>
+</blockquote>
+<h2 id="一、它是什么，为什么值得看"><a href="#一、它是什么，为什么值得看" class="headerlink" title="一、它是什么，为什么值得看"></a>一、它是什么，为什么值得看</h2><p>想随时看一眼 CPU 温度、显卡占用或者上传下载速度，通常得打开任务管理器或者装个「全家桶」。LiteMonitor 走的是另一条路：<strong>轻量、开源、几乎不占资源</strong>，把常用硬件指标直接挂在桌面或任务栏上，余光扫一眼就有数。</p>
+<p>它是一款 Windows 桌面硬件监控软件，实时监测 CPU、GPU、内存、磁盘、网络等系统性能，支持<strong>横屏 &#x2F; 竖屏 &#x2F; 任务栏 &#x2F; 网页</strong>四种显示方式，主题、语言、透明度、报警阈值都能自定义。项目基于 <strong>MIT 协议</strong>开源，用 C# 和 .NET 8 编写，绿色免安装——下载压缩包解压，运行 <code>LiteMonitor.exe</code> 就行。</p>
+<p>项目仓库是 <a target="_blank" rel="noopener" href="https://github.com/Diorser/LiteMonitor">Diorser&#x2F;LiteMonitor</a>，2025 年 11 月建立，目前 <strong>7000+ star、360+ fork</strong>，最新发布版本 <strong>v1.3.6</strong>（2026-05-15），压缩包只有约 <strong>2.8 MB</strong>。</p>
+<h2 id="二、核心亮点"><a href="#二、核心亮点" class="headerlink" title="二、核心亮点"></a>二、核心亮点</h2><ol>
+<li><p><strong>监控维度覆盖得挺全</strong>：CPU 的使用率、温度、频率、功耗、风扇、水冷；GPU 的使用率、核心温度、显存、频率、功耗、风扇，兼容 NVIDIA &#x2F; AMD &#x2F; Intel；主机层面还有内存占用、FPS 刷新率、磁盘温度、主板温度和机箱风扇。另外还有电池状态（充电状态、电量、功耗、电流、电压）、磁盘读写速度、网络上下行速度和每日流量统计，硬件详情面板能查看系统所有传感器数据。</p>
+</li>
+<li><p><strong>四种显示方式，任务栏嵌入最省心</strong>：经典竖屏面板分区清晰；横条模式两行布局、每列宽度独立、单位智能格式化；<strong>任务栏显示模式</strong>直接嵌进 Windows 任务栏，不占桌面空间；还有网页版监控，浏览器打开就能看。四套界面各有截图，切换即时生效。</p>
+</li>
+<li><p><strong>主题和高度自定义</strong>：主题用 JSON 定义颜色、字体、间距、圆角等，放在 <code>/themes/</code> 目录，可扩展复用；主题系统 v2 把布局字段精简统一，字体与布局分别独立缩放。三色报警可以给关键指标设阈值，超标时数值或进度条自动变色，网络和磁盘还能设独立阈值。此外监控项按需显示或隐藏，面板宽度可调，UI 缩放、数值平滑动画速度、透明度都能改。</p>
+</li>
+<li><p><strong>交互上的「无干扰」设计</strong>：靠边自动隐藏——拖到屏幕边缘收起，鼠标靠近再弹出，多显示器也能正确判断；鼠标穿透模式让窗口不拦截鼠标事件，直接操作后面的应用；还能限制窗口拖出屏幕、置顶显示。圆角、阴影和高质量字体渲染让界面看起来干净。</p>
+</li>
+<li><p><strong>附加功能不少</strong>：内置<strong>网络测速</strong>、<strong>监控历史</strong>和<strong>历史流量统计</strong>（日&#x2F;周&#x2F;月&#x2F;年）；插件系统支持天气、股票、加密货币、代理延迟、汇率等，官方还给了「无需编程」的插件开发指南；内存清理也在最近版本里加上了。开机自启通过计划任务实现管理员级别启动，启动时静默检查更新，支持 GitHub 和国内双源。</p>
+</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>使用前提与避坑</strong>：只支持 <strong>Windows 10 &#x2F; 11</strong>，没有 macOS &#x2F; Linux 版。因为要读底层硬件传感器，<strong>杀毒软件可能误报，需要添加信任或允许运行</strong>。项目比较年轻（2025 年 11 月建立），仓库目前有 <strong>500+ 个 open issue</strong>，功能在快速迭代，部分监控项依赖硬件和传感器支持——比如集成显卡的温度、某些主板的风扇转速可能读不到，社区也有针对这类问题的 fork。最新正式 release 停在 v1.3.6，想用更新功能可以关注仓库提交或社区分支。所有设置实时写入 <code>settings.json</code>，换机器或重装前记得备份这个文件。</p>
+</blockquote>
+<h2 id="三、实际体验：几个真实场景"><a href="#三、实际体验：几个真实场景" class="headerlink" title="三、实际体验：几个真实场景"></a>三、实际体验：几个真实场景</h2><p>下面按官方 README 的说明整理，具体表现以你本机运行效果为准。</p>
+<h3 id="场景一：解压即用，先看竖屏面板"><a href="#场景一：解压即用，先看竖屏面板" class="headerlink" title="场景一：解压即用，先看竖屏面板"></a>场景一：解压即用，先看竖屏面板</h3><p>从 Releases 下载 <code>LiteMonitor_v1.3.6-win-x64.zip</code>，解压后运行 <code>LiteMonitor.exe</code>，程序会<strong>自动按系统语言加载对应语言文件</strong>，不用手动设置。默认竖屏面板把 CPU、GPU、内存、磁盘、网络分组展示，每项一行进度条加数值。</p>
+<p><img src="/images/litemonitor/overview.png" alt="LiteMonitor 主界面：竖屏面板"></p>
+<h3 id="场景二：横条模式和任务栏"><a href="#场景二：横条模式和任务栏" class="headerlink" title="场景二：横条模式和任务栏"></a>场景二：横条模式和任务栏</h3><p>横条模式把监控项排成两行，每列宽度独立，单位自动格式化（比如 <code>/s</code> 智能省略、≥100 自动取整），面板宽度会按内容自动算出来。任务栏模式则直接嵌入 Windows 任务栏，几乎不占桌面空间，适合边工作边瞟一眼。</p>
+<p><img src="/images/litemonitor/overview3.png" alt="横条模式与任务栏显示"></p>
+<h3 id="场景三：主题、三色报警和窗口行为"><a href="#场景三：主题、三色报警和窗口行为" class="headerlink" title="场景三：主题、三色报警和窗口行为"></a>场景三：主题、三色报警和窗口行为</h3><p>主题文件在 <code>/themes/</code> 目录，改 JSON 就能调颜色、字体、圆角和布局，主题系统 v2 让字体和布局分开缩放。三色报警在设置里配阈值，比如 CPU 温度设 90℃，超了数值就变红。窗口行为里可以开靠边自动隐藏、鼠标穿透、限制拖出屏幕和透明度，让面板「该在的时候在，不该挡的时候不挡」。</p>
+<h3 id="场景四：测速、流量统计和监控历史"><a href="#场景四：测速、流量统计和监控历史" class="headerlink" title="场景四：测速、流量统计和监控历史"></a>场景四：测速、流量统计和监控历史</h3><p>内置网络测速不用再开网页；流量统计按日、周、月、年记录上传下载总量，对流量有限制的人很实用；监控历史则把之前的读数留下来回看。</p>
+<p><img src="/images/litemonitor/overview4.png" alt="网络测速"></p>
+<p><img src="/images/litemonitor/overview7.png" alt="历史流量统计"></p>
+<p><img src="/images/litemonitor/overview9.png" alt="监控历史"></p>
+<h3 id="场景五：插件和网页版"><a href="#场景五：插件和网页版" class="headerlink" title="场景五：插件和网页版"></a>场景五：插件和网页版</h3><p>插件系统把天气、股票、加密货币、代理延迟、汇率这些非硬件信息也塞进面板，官方提供了「无需编程」的插件开发指南。网页版监控则适合不想在每台机器上都装客户端的场景，浏览器打开即可查看。</p>
+<p><img src="/images/litemonitor/web.png" alt="网页版监控"></p>
+<h2 id="四、适合谁-不适合谁"><a href="#四、适合谁-不适合谁" class="headerlink" title="四、适合谁 &#x2F; 不适合谁"></a>四、适合谁 &#x2F; 不适合谁</h2><p><strong>适合</strong>想在桌面上常驻一块硬件信息、又不想装臃肿监控套件的人；打游戏时想盯住显卡温度、FPS 和占用的人；需要网络测速和流量统计、但不想额外开网页的用户；喜欢折腾主题、插件，把面板改成自己喜欢的样子的人。</p>
+<p><strong>不太适合</strong> macOS 和 Linux 用户——它只有 Windows 版。对温度、风扇读数准确性要求很高的超频玩家也要注意：这类读数依赖硬件传感器，项目和 issue 区都有读不到某些传感器数据的反馈，专业场景还是建议配合 HWiNFO 这类工具交叉验证。只偶尔看一次硬件信息的人，任务管理器其实就够。</p>
+<h2 id="五、获取与下载"><a href="#五、获取与下载" class="headerlink" title="五、获取与下载"></a>五、获取与下载</h2><ul>
+<li><strong>GitHub 仓库</strong>：<a target="_blank" rel="noopener" href="https://github.com/Diorser/LiteMonitor">https://github.com/Diorser/LiteMonitor</a></li>
+<li><strong>Releases 下载</strong>：<a target="_blank" rel="noopener" href="https://github.com/Diorser/LiteMonitor/releases/latest">https://github.com/Diorser/LiteMonitor/releases/latest</a></li>
+<li><strong>国内镜像 &#x2F; 官网</strong>：<a target="_blank" rel="noopener" href="https://litemonitor.cn/">https://litemonitor.cn/</a></li>
+<li><strong>最新版本</strong>：<strong>v1.3.6</strong>（2026-05-15 发布），<code>LiteMonitor_v1.3.6-win-x64.zip</code> 约 <strong>2.8 MB</strong></li>
+<li><strong>系统要求</strong>：Windows 10 &#x2F; 11</li>
+</ul>
+<p><strong>安装</strong>：下载压缩包 → 解压 → 运行 <code>LiteMonitor.exe</code>。绿色免安装，程序会自动根据系统语言加载语言文件。</p>
+<p><strong>从源码编译</strong>：需要 Windows 10&#x2F;11、<strong>.NET 8 SDK</strong> 和 Visual Studio 2022 或 Rider。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/Diorser/LiteMonitor.git</span><br><span class="line"><span class="built_in">cd</span> LiteMonitor</span><br><span class="line">dotnet build -c Release</span><br></pre></td></tr></table></figure>
+
+<p>输出在 <code>/bin/Release/net8.0-windows/LiteMonitor.exe</code>。</p>
+<p><strong>配置与备份</strong>：所有设置实时写入 <code>settings.json</code>，主题放在 <code>/themes/</code> 目录。常用字段包括 <code>Skin</code>（主题）、<code>PanelWidth</code>、<code>UIScale</code>、<code>Opacity</code>、<code>Language</code>、<code>TopMost</code>、<code>AutoStart</code>、<code>AutoHide</code>、<code>ClampToScreen</code>、<code>ClickThrough</code>、<code>RefreshMs</code>、<code>AnimationSpeed</code>、<code>HorizontalMode</code>、<code>PreferredNetwork</code>、<code>PreferredDisk</code> 和各监控项开关 <code>Enabled</code>。换机器前把这两个位置拷走就能还原你的配置。</p>
+<hr>
+<p><em>如果你也在用 LiteMonitor，欢迎在评论区聊聊你把它放在任务栏还是桌面角落，主题选了哪一套。</em></p>
+
+  </div>
+
+  <!-- Related posts -->
+  
+  <section class="gp-section gp-related">
+    <div class="gp-sec-toolbar">
+      <div class="gp-sec-heading">
+        <span class="gp-sec-icon" aria-hidden="true">🔗</span>
+        <h2 class="gp-sec-title">同类文章推荐</h2>
+      </div>
+      <a href="/archives/" class="gp-more">View more &gt;&gt;</a>
+    </div>
+    <div class="gp-card-grid gp-card-grid--auto">
+      
+        
+<a class="gp-card gp-card--post"  href="/2026/12/04/LightC-%E7%BB%99C%E7%9B%98%E5%87%8F%E8%B4%9F%E7%9A%84%E5%BC%80%E6%BA%90%E6%B8%85%E7%90%86%E5%B7%A5%E5%85%B7/">
+  <span class="gp-card-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+  <span class="gp-card-info">
+    <span class="gp-card-title">LightC：给 C 盘减负的开源清理工具，逐项确认再动手</span>
+    <span class="gp-card-desc">2026-12-04 · 一句话定位：一款免费轻量的 Windows C 盘清理工具，把每一类可清理的东西摆出来让你看清楚，自己勾选确认后才动手，不搞「一键优化」…</span>
+  </span>
+</a>
+
+      
+        
+<a class="gp-card gp-card--post"  href="/2026/12/04/CrossDesk-%E6%B5%8F%E8%A7%88%E5%99%A8%E6%89%8B%E6%9C%BA%E7%BB%88%E7%AB%AF%E9%83%BD%E8%83%BD%E8%BF%9E%E7%9A%84%E5%BC%80%E6%BA%90%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2/">
+  <span class="gp-card-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+  <span class="gp-card-info">
+    <span class="gp-card-title">CrossDesk：浏览器、手机、终端都能连的开源远程桌面，还能让 AI 替你点鼠标</span>
+    <span class="gp-card-desc">2026-12-04 · 一句话定位：一个轻量级跨平台远程桌面，电脑、浏览器、手机、终端都能接入，自带桌面墙集中管理多台设备，还能把操控任务交给 AI Agent…</span>
+  </span>
+</a>
+
+      
+        
+<a class="gp-card gp-card--post"  href="/2026/12/04/Mister-Download-Manager-%E5%85%8D%E8%B4%B9%E5%BC%80%E6%BA%90%E7%9A%84IDM%E5%B9%B3%E6%9B%BF/">
+  <span class="gp-card-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+  <span class="gp-card-info">
+    <span class="gp-card-title">Mister Download Manager：免费开源的 IDM 平替，32 线程下载还能管种子和网盘</span>
+    <span class="gp-card-desc">2026-12-04 · 资源与其他 · 一句话定位：把 IDM 熟悉的界面重新做一遍，免费开源、多线程加速、断点续传，还把种子、视频和网盘直链收进同一个下载列表。 一、它是什么…</span>
+  </span>
+</a>
+
+      
+    </div>
+  </section>
+  
+
+  <!-- Previous / Next -->
+  
+  <nav class="gp-post-nav">
+    
+    
+      <a href="/2026/12/04/LightC-%E7%BB%99C%E7%9B%98%E5%87%8F%E8%B4%9F%E7%9A%84%E5%BC%80%E6%BA%90%E6%B8%85%E7%90%86%E5%B7%A5%E5%85%B7/" class="gp-post-nav-item gp-post-nav-item--next">
+        <span><small>下一篇</small><strong>LightC：给 C 盘减负的开源清理工具，逐项确认再动手</strong></span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    
+  </nav>
+  
+</article>
+
+
+<aside class="gp-post-aside">
+  
+<nav class="rc-toc" aria-label="On this page">
+  <div class="rc-toc-head">
+    <i class="fa-solid fa-list-ul"></i>
+    <span>本页目录</span>
+  </div>
+  <ul class="rc-toc-list">
+    
+      
+      <li class="rc-toc-item" data-level="2" style="--rc-lvl: 2">
+        <a href="#一、它是什么，为什么值得看" class="rc-toc-link" data-toc-target="一、它是什么，为什么值得看" data-level="2">
+          <span class="rc-toc-dot"></span>
+          <span class="rc-toc-label">一、它是什么，为什么值得看</span>
+        </a>
+      </li>
+    
+      
+      <li class="rc-toc-item" data-level="2" style="--rc-lvl: 2">
+        <a href="#二、核心亮点" class="rc-toc-link" data-toc-target="二、核心亮点" data-level="2">
+          <span class="rc-toc-dot"></span>
+          <span class="rc-toc-label">二、核心亮点</span>
+        </a>
+      </li>
+    
+      
+      <li class="rc-toc-item" data-level="2" style="--rc-lvl: 2">
+        <a href="#三、实际体验：几个真实场景" class="rc-toc-link" data-toc-target="三、实际体验：几个真实场景" data-level="2">
+          <span class="rc-toc-dot"></span>
+          <span class="rc-toc-label">三、实际体验：几个真实场景</span>
+        </a>
+      </li>
+    
+      
+      <li class="rc-toc-item" data-level="2" style="--rc-lvl: 2">
+        <a href="#四、适合谁-不适合谁" class="rc-toc-link" data-toc-target="四、适合谁-不适合谁" data-level="2">
+          <span class="rc-toc-dot"></span>
+          <span class="rc-toc-label">四、适合谁 / 不适合谁</span>
+        </a>
+      </li>
+    
+      
+      <li class="rc-toc-item" data-level="2" style="--rc-lvl: 2">
+        <a href="#五、获取与下载" class="rc-toc-link" data-toc-target="五、获取与下载" data-level="2">
+          <span class="rc-toc-dot"></span>
+          <span class="rc-toc-label">五、获取与下载</span>
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+</aside>
+
+</div>
+
+<script>
+window.themeConfig = {
+  code_collapse: {
+    enabled: true,
+    lines: 5
+  }
+};
+</script>
+
+  </div>
+
+  <!-- Fixed top navbar for desktop (right of the sidebar, above the content only) -->
+  <div class="rc-nav hidden lg:flex fixed top-0 left-80 right-0 z-50 h-16 items-center px-4 lg:px-8">
+    <div class="flex-1 flex items-center px-2">
+      <div class="rc-nav-widget">
+  <!-- Live clock (computer time) -->
+  <div class="rc-widget-clock" title="Local time">
+    <span class="rc-widget-time rc-time">--:--</span>
+    <span class="rc-widget-date rc-date">---</span>
+  </div>
+
+  <!-- Weather chip (click to set a city) -->
+  <div class="rc-weather-wrap">
+    <button class="rc-weather" type="button" title="Weather — click to set location">
+      <span class="rc-weather-icon rc-w-icon">🌤</span>
+      <span class="rc-weather-temp rc-w-temp">--°C</span>
+      <span class="rc-weather-city rc-w-city">--</span>
+    </button>
+
+    <div class="rc-widget-pop" hidden>
+      <input class="rc-input rc-city-input" placeholder="City (e.g. Berlin)" />
+      <div class="rc-widget-pop-actions">
+        <button class="rc-btn rc-btn-accent rc-btn-sm rc-city-go" type="button">Set</button>
+        <button class="rc-btn rc-btn-ghost rc-btn-sm rc-city-auto" type="button">Auto</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Footer, 页面只出现一次 -->
+  <footer class="mt-auto">
+    <footer class="gp-footer">
+  <span>© 2026 北窗听雨</span>
+  <span>·</span>
+  <span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener noreferrer">Hexo</a></span>
+  <span>·</span>
+  <span>GitHubPlay-style skin v1.0</span>
+</footer>
+
+  </footer>
+
+  <!-- back to top -->
+  <!-- 返回顶部按钮 -->
+<button id="back_to_top"
+  class="rc-backtop fixed bottom-8 right-8 opacity-0 pointer-events-none transition-opacity duration-300 z-50 "
+  title="Back to top" aria-label="Back to top" tabindex="0">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<script>
+  (function(){
+    const backToTopBtn = document.getElementById('back_to_top');
+
+    function toggleVisibility() {
+      if(window.scrollY > 100) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backToTopBtn.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        backToTopBtn.click();
+      }
+    });
+
+    window.addEventListener('scroll', toggleVisibility);
+
+    toggleVisibility();
+  })();
+</script>
+
+
+  <!-- cookie consent -->
+  <div class="rc-cookie" id="rcCookie" role="dialog" aria-live="polite" hidden>
+  <div class="rc-cookie-card">
+    <div class="rc-cookie-icon">🍪</div>
+    <div class="rc-cookie-text">
+      <strong>We value your privacy</strong>
+      <span>This website may use cookies to remember your theme, local weather and site preferences. By continuing to browse, you agree to the use of cookies.</span>
+    </div>
+    <div class="rc-cookie-actions">
+      <button class="rc-btn rc-btn-accent rc-btn-sm" id="rcCookieAccept" type="button">Accept</button>
+      <button class="rc-btn rc-btn-ghost rc-btn-sm" id="rcCookieReject" type="button">Reject</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- MathJax for mathematical formulas -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      },
+      startup: {
+        ready: () => {
+          MathJax.startup.defaultReady();
+        },
+        pageReady: () => {
+          MathJax.startup.defaultPageReady().then(() => {
+            // Clean up $$ delimiters after rendering
+            setTimeout(() => {
+              const walker = document.createTreeWalker(
+                document.querySelector('.post-content') || document.body,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+              );
+
+              let textNode;
+              const nodesToUpdate = [];
+
+              while (textNode = walker.nextNode()) {
+                if (textNode.nodeValue.includes('$$') &&
+                    textNode.parentNode.querySelector('mjx-container[display="true"]')) {
+                  nodesToUpdate.push(textNode);
+                }
+              }
+
+              nodesToUpdate.forEach(node => {
+                node.nodeValue = node.nodeValue.replace(/\$\$/g, '');
+              });
+            }, 100);
+          });
+        }
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Motion + nav active state (exposed so Swup can re-run it after a swap) -->
+  <script>
+    function __rcSetActive() {
+      var path = location.pathname.replace(/\/(index)?$/, '') || '/';
+      document.querySelectorAll('.rc-sidebar-link').forEach(function (link) {
+        var href = (link.getAttribute('href') || '').replace(/\/(index)?$/, '') || '/';
+        link.classList.toggle('is-active', href === path);
+      });
+    }
+
+    function __rcInitToc() {
+      __rcInitToc.links = Array.prototype.slice.call(document.querySelectorAll('.rc-toc-link[data-toc-target]'));
+      __rcInitToc.list = __rcInitToc.links.length ? __rcInitToc.links[0].closest('.rc-toc-list') : null;
+      __rcInitToc.container = __rcInitToc.links.length ? __rcInitToc.links[0].closest('.rc-toc') : null;
+      __rcInitToc.lastActive = -1;
+      __rcInitToc.shift = 0; // reset the centring offset — a stale value from a previous
+                             // (longer) list would corrupt the first frame after a Swup swap
+      if (!__rcInitToc.bound) {
+        __rcInitToc.bound = true;
+
+        function updateToc() {
+          var links = __rcInitToc.links || [];
+          if (!links.length) return;
+          // Track the SECTION currently occupying the MIDDLE of the viewport --
+          // i.e. the deepest entry whose heading has scrolled past the vertical
+          // centre line. This feels more natural than tracking the top.
+          var mid = window.innerHeight * 0.5;
+          var activeIndex = 0;
+          links.forEach(function (link, i) {
+            var t = document.getElementById(link.getAttribute('data-toc-target'));
+            if (t && t.getBoundingClientRect().top <= mid) activeIndex = i;
+          });
+          // emphasis (colour + font-size) is class-driven; only swap it when the
+          // active section actually changes so we don't churn layout every frame
+          if (__rcInitToc.lastActive !== activeIndex) {
+            __rcInitToc.lastActive = activeIndex;
+            links.forEach(function (link, i) {
+              link.classList.toggle('is-active', i === activeIndex);
+            });
+          }
+          // Centre the active entry inside the focus window (screen centre), but
+          // clamp the shift so the list always fills its window (never shows an
+          // empty gap). Otherwise a short list (e.g. CV) drifts oddly and a long
+          // list jumps at the top/bottom ends — which reads as "not smooth".
+          var list = __rcInitToc.list;
+          var container = __rcInitToc.container;
+          var activeEl = links[activeIndex];
+          if (list && container && activeEl) {
+            var item = activeEl.closest('.rc-toc-item') || activeEl;
+            var cRect = container.getBoundingClientRect();
+            var cCenter = cRect.top + cRect.height * 0.5;
+            var prev = __rcInitToc.shift || 0;
+            var lRect = list.getBoundingClientRect();
+            var listTop = lRect.top - prev;         // natural (unshifted) bounds
+            var listBottom = lRect.bottom - prev;
+            var itemRect = item.getBoundingClientRect();
+            var itemCenter = itemRect.top + itemRect.height * 0.5 - prev;
+            var target = cCenter - itemCenter;
+            var minShift = cRect.bottom - listBottom; // largest up-shift (no bottom gap)
+            var maxShift = cRect.top - listTop;       // largest down-shift (no top gap)
+            var shift = Math.max(minShift, Math.min(maxShift, target));
+            list.style.transform = 'translateY(' + shift + 'px)';
+            __rcInitToc.shift = shift;
+          }
+        }
+
+        __rcInitToc.update = updateToc;
+        // throttle to animation frames so the scroll never janks
+        function requestToc() {
+          if (__rcInitToc.raf) return;
+          __rcInitToc.raf = requestAnimationFrame(function () {
+            __rcInitToc.raf = 0;
+            updateToc();
+          });
+        }
+        __rcInitToc.request = requestToc;
+        window.addEventListener('scroll', requestToc, { passive: true });
+        window.addEventListener('resize', requestToc, { passive: true });
+        window.addEventListener('load', updateToc);
+
+        // Clicking a TOC entry (or any in-page #anchor) should land the heading
+        // about mid-screen, not tucked under the fixed top bar (issue: too high).
+        document.addEventListener('click', function (ev) {
+          var a = ev.target && ev.target.closest && ev.target.closest('a[href^="#"]');
+          if (!a) return;
+          var hash = a.getAttribute('href');
+          if (!hash || hash === '#' || hash.length < 2) return;
+          var target = document.getElementById(hash.slice(1));
+          if (!target) return;
+          ev.preventDefault();
+          var y = target.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.42;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        });
+      }
+      if (__rcInitToc.update) __rcInitToc.update();
+    }
+
+    function __rcInitFilters() {
+      var page = document.getElementById('swup') || document;
+      Array.prototype.forEach.call(page.querySelectorAll('[data-filter]'), function (scope) {
+        // Guard so re-init (after a Swup swap) never double-binds live controls.
+        if (scope.getAttribute('data-f-inited')) { /* keep listening on a live scope */ }
+        function bind() {
+          var list = page.querySelector('[data-filter-list]');
+          var items = list ? Array.prototype.slice.call(list.querySelectorAll('[data-filter-item]')) : [];
+          if (!items.length) return;
+          var controls = {
+            status: scope.querySelector('[data-filter-type="status"]'),
+            category: scope.querySelector('[data-filter-type="category"]'),
+            year: scope.querySelector('[data-filter-type="year"]'),
+            search: scope.querySelector('[data-filter-type="search"]')
+          };
+          var countEl = page.querySelector('[data-filter-count]');
+          var emptyEl = page.querySelector('[data-filter-empty]');
+          var catParam = new URLSearchParams(location.search).get('category');
+          if (catParam && controls.category) controls.category.value = catParam;
+
+          function normalizeList(v) {
+            return (v || '').toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          }
+          // Split a comma-separated attribute WITHOUT lower-casing — used for tag
+          // names, which are case-sensitive (a tag named "Testing" is distinct
+          // from "testing"). Categories are matched case-insensitively via
+          // normalizeList() above.
+          function splitList(v) {
+            return (v || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          }
+          // Tags the user has toggled in the interactive tag cloud. The tag cloud
+          // is the single source of truth for tag filtering, so the exact tag
+          // names (preserving case) are returned here — this is what makes a
+          // `?tag=X` arrival both highlight the pill AND apply the filter in one
+          // consistent place.
+          function selectedTags() {
+            var out = [];
+            Array.prototype.forEach.call(page.querySelectorAll('[data-tagcloud] .rc-tagcloud-item.is-active'), function (b) {
+              var t = b.getAttribute('data-tag');
+              if (t && out.indexOf(t) < 0) out.push(t);
+            });
+            return out;
+          }
+          function apply() {
+            var cat = (controls.category && controls.category.value) || '';
+            var year = (controls.year && controls.year.value) || '';
+            var status = (controls.status && controls.status.value) || '';
+            var q = (controls.search ? controls.search.value : '').toLowerCase().trim();
+            var selTags = selectedTags();
+            var shown = 0;
+            items.forEach(function (item) {
+              var okSt = !status || (item.getAttribute('data-status') || '') === status;
+              var okCat = !cat || normalizeList(item.getAttribute('data-category')).indexOf(cat.toLowerCase()) > -1;
+              var okYear = !year || (item.getAttribute('data-year') || '') === year;
+              var itemTags = splitList(item.getAttribute('data-tags'));
+              var okTag = !selTags.length || itemTags.some(function (t) { return selTags.indexOf(t) > -1; });
+              var text = [
+                item.getAttribute('data-title'), item.getAttribute('data-text'),
+                item.getAttribute('data-tags'), item.getAttribute('data-category'),
+                item.getAttribute('data-year')
+              ].join(' ').toLowerCase();
+              var okSearch = !q || text.indexOf(q) > -1;
+              var show = okSt && okCat && okYear && okTag && okSearch;
+              item.style.display = show ? '' : 'none';
+              if (show) shown++;
+            });
+            if (countEl) countEl.textContent = shown === items.length ? ('Showing all ' + items.length) : ('Found ' + shown);
+            if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
+            window.__rcFilterApply = apply; // let the tag cloud re-run the same filter
+          }
+          if (controls.status) controls.status.addEventListener('change', apply);
+          if (controls.category) controls.category.addEventListener('change', apply);
+          if (controls.year) controls.year.addEventListener('change', apply);
+          if (controls.search) controls.search.addEventListener('input', apply);
+          apply();
+        }
+        scope.setAttribute('data-f-inited', '1');
+        bind();
+      });
+    }
+
+    // Set a card's expanded state and sync its chevron. This is the single
+    // source of truth for detail visibility (see .rc-card[data-expanded] CSS).
+    // A collapsed card shows only the title + own badge + key meta + Dimensions
+    // badge; an expanded card reveals the full detail + Altmetric badge too.
+    function __rcSetCardExpanded(card, expanded) {
+      expanded = !!expanded;
+      card.setAttribute('data-expanded', expanded ? 'true' : 'false');
+      var btn = card.querySelector('.rc-expand');
+      if (btn) {
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        var icon = btn.querySelector('i');
+        if (icon) icon.className = expanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+      }
+    }
+
+    // Detail / Compact view switching on list pages (Publications, Projects,
+    // Talks, Notes). Reads the last choice from localStorage and applies
+    // `.rc-list--compact` to the matching `[data-view]` container, so it survives
+    // a Swup swap too. Switching mode RESETS every card to that mode's default
+    // state (Compact → all collapsed, Detail → all expanded).
+    function __rcInitViews() {
+      var f = (window.themeConfig && window.themeConfig.features) || {};
+      if (f.view_toggle === false) return;
+      var page = document.getElementById('swup') || document;
+      Array.prototype.forEach.call(page.querySelectorAll('[data-view]'), function (list) {
+        var toggle = page.querySelector('[data-view-toggle]');
+        var key = list.getAttribute('data-view-key') || 'rc-view';
+        var cards = Array.prototype.slice.call(list.querySelectorAll('.rc-card'));
+        var saved = null;
+        try { saved = window.localStorage.getItem(key); } catch (e) {}
+        function apply(mode, force) {
+          mode = mode === 'compact' ? 'compact' : 'detail';
+          list.setAttribute('data-view', mode);
+          list.classList.toggle('rc-list--compact', mode === 'compact');
+          // force=true (an explicit toggle click) resets EVERY card to the mode's
+          // default. On a re-init we only set the default for cards that have
+          // never been touched, preserving any per-card expand/collapse the user
+          // made (otherwise the MutationObserver would undo a manual expand).
+          cards.forEach(function (c) {
+            if (force || !c.hasAttribute('data-expanded')) __rcSetCardExpanded(c, mode === 'detail');
+          });
+          if (toggle) {
+            Array.prototype.forEach.call(toggle.querySelectorAll('[data-view-mode]'), function (btn) {
+              var active = btn.getAttribute('data-view-mode') === mode;
+              btn.classList.toggle('is-active', active);
+              btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+          }
+          try { window.localStorage.setItem(key, mode); } catch (e) {}
+        }
+        if (toggle && !toggle.getAttribute('data-v-inited')) {
+          toggle.setAttribute('data-v-inited', '1');
+          Array.prototype.forEach.call(toggle.querySelectorAll('[data-view-mode]'), function (btn) {
+            btn.addEventListener('click', function () { apply(btn.getAttribute('data-view-mode'), true); });
+          });
+        }
+        apply(saved || 'detail', false);
+      });
+    }
+
+    // Re-scan for Altmetric / Dimensions citation badges. Their embed scripts are
+    // loaded globally and self-initialise on first load; after a Swup swap the
+    // container elements are new, so we ask each library to re-scan the DOM.
+    function __rcInitBadges() {
+      var f = (window.themeConfig && window.themeConfig.features) || {};
+      if (f.citation_badges === false) return;
+      if (window.__dimensions_embed && window.__dimensions_embed.addBadges) {
+        try { window.__dimensions_embed.addBadges(); } catch (e) {}
+      }
+      if (typeof window._altmetric_embed_init === 'function') {
+        try { window._altmetric_embed_init(); } catch (e) {}
+      }
+      // Hide any badge that has no data. The Dimensions embed fetches metrics
+      // asynchronously and shows a "?" placeholder when a DOI has no records, so
+      // poll for a short while and drop the empty badges the user asked to hide.
+      var checks = 0;
+      var timer = setInterval(function () {
+        checks++;
+        var anyHidden = false;
+        Array.prototype.forEach.call(document.querySelectorAll('.__dimensions_badge_embed__'), function (el) {
+          if (el.style.display === 'none') return;
+          var link = el.querySelector('a.__dimensions_Link');
+          var label = link ? (link.getAttribute('aria-label') || '') : '';
+          var m = label.match(/(\d+)\s*total citations/i);
+          var hasData = !!m && Number(m[1]) > 0;
+          if (link && !hasData) { el.style.display = 'none'; anyHidden = true; }
+          // no anchor yet means the fetch is still in-flight → wait another tick
+        });
+        // Hide a whole row only when BOTH badges are empty: the Dimensions one is
+        // hidden above AND the Altmetric one rendered nothing (no mentions). Re-show
+        // if content later arrives, so we never hide a badge that was just slow.
+        if (checks >= 2) {
+          Array.prototype.forEach.call(document.querySelectorAll('.rc-cite-badges'), function (row) {
+            var anyVisible = false;
+            Array.prototype.forEach.call(row.children, function (c) {
+              if (c.style.display === 'none') return;
+              if (c.classList.contains('altmetric-embed')) {
+                if (c.childElementCount > 0) anyVisible = true;
+              } else {
+                anyVisible = true;
+              }
+            });
+            if (!anyVisible) { row.style.display = 'none'; anyHidden = true; }
+            else if (row.style.display === 'none') { row.style.display = ''; }
+          });
+        }
+        if (checks >= 12 || !anyHidden) clearInterval(timer);
+      }, 700);
+    }
+
+    // Per-card expand/collapse. Each card carries a chevron (visible in EVERY
+    // mode); clicking toggles the card's `data-expanded` so the full detail
+    // content appears or folds back in place.
+    function __rcInitExpand() {
+      var page = document.getElementById('swup') || document;
+      Array.prototype.forEach.call(page.querySelectorAll('.rc-expand'), function (btn) {
+        if (btn.getAttribute('data-ex-inited')) return;
+        btn.setAttribute('data-ex-inited', '1');
+        var card = btn.closest('.rc-card');
+        if (!card) return;
+        btn.addEventListener('click', function () {
+          __rcSetCardExpanded(card, card.getAttribute('data-expanded') !== 'true');
+        });
+      });
+    }
+
+    // Interactive tag cloud (Notes): buttons toggle selection and re-run the SAME
+    // page filter (no reload), so the notes grid updates live. Selection colour
+    // is class-driven (.is-active); a "Clear selection" button appears when needed.
+    function __rcInitTagCloud() {
+      var f = (window.themeConfig && window.themeConfig.features) || {};
+      if (f.tag_cloud === false) return;
+      var page = document.getElementById('swup') || document;
+      Array.prototype.forEach.call(page.querySelectorAll('[data-tagcloud]'), function (cloud) {
+        var clearBtn = page.querySelector('[data-tag-clear]');
+        function selectedNames() {
+          return Array.prototype.map.call(cloud.querySelectorAll('.rc-tagcloud-item.is-active'), function (b) {
+            return b.getAttribute('data-tag');
+          }).filter(Boolean);
+        }
+        function refreshClear() {
+          var any = cloud.querySelectorAll('.rc-tagcloud-item.is-active').length > 0;
+          if (clearBtn) clearBtn.hidden = !any;
+        }
+        function refresh() {
+          if (window.__rcFilterApply) { try { window.__rcFilterApply(); } catch (e) {} }
+        }
+        // keep the URL in sync so the current tags can be shared / bookmarked
+        function syncUrl() {
+          try {
+            var names = selectedNames();
+            var sp = new URLSearchParams(location.search);
+            if (names.length) sp.set('tag', names.join(','));
+            else sp.delete('tag');
+            var qs = sp.toString();
+            history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+          } catch (e) {}
+        }
+        // Rebuild the selection from the current `?tag=…` URL params. Runs on
+        // EVERY init (not just the first), so even if Swup updates the history
+        // a little after the DOM swap, the next re-init re-highlights the pill.
+        // Tags are matched by exact name (case-sensitive) — "Testing" and
+        // "testing" are distinct tags, so only the one the user picked lights up.
+        function syncFromUrl() {
+          var initial = new URLSearchParams(location.search).get('tag');
+          Array.prototype.forEach.call(cloud.querySelectorAll('.rc-tagcloud-item'), function (b) {
+            b.classList.remove('is-active');
+          });
+          if (initial) {
+            initial.split(',').forEach(function (t) {
+              t = t.trim();
+              if (!t) return;
+              Array.prototype.forEach.call(cloud.querySelectorAll('.rc-tagcloud-item'), function (btn) {
+                if (btn.getAttribute('data-tag') === t) btn.classList.add('is-active');
+              });
+            });
+          }
+          refreshClear();
+        }
+        syncFromUrl();
+        if (!cloud.getAttribute('data-tc-inited')) {
+          cloud.setAttribute('data-tc-inited', '1');
+          Array.prototype.forEach.call(cloud.querySelectorAll('.rc-tagcloud-item'), function (btn) {
+            btn.addEventListener('click', function () {
+              btn.classList.toggle('is-active');
+              refreshClear();
+              syncUrl();
+              refresh();
+            });
+          });
+          if (clearBtn && !clearBtn.getAttribute('data-tc-inited')) {
+            clearBtn.setAttribute('data-tc-inited', '1');
+            clearBtn.addEventListener('click', function () {
+              Array.prototype.forEach.call(cloud.querySelectorAll('.rc-tagcloud-item'), function (b) { b.classList.remove('is-active'); });
+              refreshClear();
+              syncUrl();
+              refresh();
+            });
+          }
+        }
+      });
+    }
+
+    function __rcInitMotion() {
+      var mcfg = (window.themeConfig && window.themeConfig.motion) || {};
+      var revealOn = !mcfg.reveal || mcfg.reveal.enabled !== false;
+      var focusOn = !mcfg.scroll_focus || mcfg.scroll_focus.enabled !== false;
+
+      // Reveal: fade every section in. All `.rc-reveal` are marked visible so
+      // content can never be stuck hidden (no blank page), no matter how the
+      // page was reached — direct load, Swup swap or back/forward cache. The
+      // scroll scaling / 3D effect is driven by .rc-focus below, not by this.
+      Array.prototype.forEach.call(document.querySelectorAll('.rc-reveal'), function (el) {
+        if (!el.classList.contains('is-visible')) el.classList.add('is-visible');
+      });
+      // disable the reveal animation entirely when the config switch is off
+      if (!revealOn) document.documentElement.setAttribute('data-no-reveal', '1');
+
+      // Scroll-focus: cards near the viewport centre grow + glow, edges shrink
+      // out. Reads the CURRENT focus elements each run so it survives swaps.
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (focusOn) {
+        __rcInitMotion.focusEls = Array.prototype.slice.call(document.querySelectorAll('.rc-focus'));
+      } else {
+        __rcInitMotion.focusEls = [];
+      }
+      if (focusOn && __rcInitMotion.focusEls.length && 'IntersectionObserver' in window && !reduced) {
+        if (!__rcInitMotion.bound) {
+          __rcInitMotion.bound = true;
+          __rcInitMotion.vh = window.innerHeight || 800;
+          __rcInitMotion.raf = null;
+          function updateFocus() {
+            var mid = __rcInitMotion.vh * 0.5;
+            var range = Math.max(__rcInitMotion.vh * 0.95, 470);
+            (__rcInitMotion.focusEls || []).forEach(function (el) {
+              var rect = el.getBoundingClientRect();
+              var center = rect.top + rect.height * 0.5;
+              var dist = Math.abs(center - mid);
+              var f = Math.max(0, Math.min(1, 1 - dist / range));
+              // smoothstep easing so transitions between scale states feel seamless
+              var e = f * f * (3 - 2 * f);
+              el.style.setProperty('--fs', (0.9 + e * 0.12).toFixed(3));
+              el.style.setProperty('--fo', (0.82 + e * 0.18).toFixed(3));
+              el.style.setProperty('--fc', e.toFixed(3));
+              if (e > 0.58) el.setAttribute('data-focus', 'center');
+              else el.removeAttribute('data-focus');
+            });
+            __rcInitMotion.raf = null;
+          }
+          function requestFocus() {
+            if (__rcInitMotion.raf === null) __rcInitMotion.raf = requestAnimationFrame(updateFocus);
+          }
+          __rcInitMotion.request = requestFocus;
+          window.addEventListener('scroll', requestFocus, { passive: true });
+          window.addEventListener('resize', function () { __rcInitMotion.vh = window.innerHeight; requestFocus(); }, { passive: true });
+          window.addEventListener('load', requestFocus);
+        }
+        __rcInitMotion.request();
+      }
+    }
+
+    var __rcMotionWatcher = null;
+
+    // Hero metric counters: animate 0 → target once per tile. Re-runs after a
+    // Swup swap (the homepage markup is replaced) but never re-animates a tile
+    // that already finished.
+    function __rcInitMetrics() {
+      var nodes = document.querySelectorAll('[data-rc-count]:not([data-rc-done])');
+      if (!nodes.length) return;
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      Array.prototype.forEach.call(nodes, function (el) {
+        var target = parseFloat(el.getAttribute('data-rc-count'));
+        if (isNaN(target)) { el.removeAttribute('data-rc-count'); return; }
+        el.setAttribute('data-rc-done', '1');
+        var fmt = function (v) { return Math.round(v).toLocaleString(); };
+        if (reduced) { el.textContent = fmt(target); return; }
+        var start = null;
+        var dur = 900;
+        var step = function (ts) {
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(target * eased);
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = fmt(target);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    // Custom theme picker (replaces the native <select>). Persists the choice
+    // under the same localStorage key that the early <head> script restores.
+    function __rcInitThemePickers() {
+      var pickers = document.querySelectorAll('[data-theme-picker]');
+      if (!pickers.length) return;
+      Array.prototype.forEach.call(pickers, function (picker) {
+        if (picker.getAttribute('data-inited')) return;
+        picker.setAttribute('data-inited', '1');
+        var btn = picker.querySelector('.rc-themepicker-btn');
+        var menu = picker.querySelector('.rc-themepicker-menu');
+        var label = picker.querySelector('[data-theme-label]');
+        var items = picker.querySelectorAll('[data-theme-value]');
+        if (!btn || !menu) return;
+
+        function sync() {
+          var cur = document.documentElement.getAttribute('data-theme') || 'light';
+          Array.prototype.forEach.call(items, function (it) {
+            var on = it.getAttribute('data-theme-value') === cur;
+            it.classList.toggle('is-active', on);
+            it.setAttribute('aria-selected', on ? 'true' : 'false');
+            if (on && label) label.textContent = it.getAttribute('data-theme-name');
+          });
+        }
+        function close() {
+          menu.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+          picker.classList.remove('is-open');
+        }
+        function open() {
+          menu.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+          picker.classList.add('is-open');
+          sync();
+          var active = menu.querySelector('.is-active');
+          if (active && active.scrollIntoView) active.scrollIntoView({ block: 'nearest' });
+        }
+
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (menu.hidden) open(); else close();
+        });
+        Array.prototype.forEach.call(items, function (it) {
+          it.addEventListener('click', function () {
+            var value = it.getAttribute('data-theme-value');
+            document.documentElement.setAttribute('data-theme', value);
+            try { localStorage.setItem('theme', value); } catch (e) {}
+            sync();
+            close();
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!picker.contains(e.target)) close();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') close();
+        });
+        sync();
+      });
+    }
+
+    // Single re-init entry point: first load, Swup swaps, and Swup's own hooks
+    // all call this. Exposed on window because the Swup bootstrap script is
+    // defined later in the document.
+    function __rcInitAll() {
+      __rcInitMotion();
+      __rcSetActive();
+      __rcInitToc();
+      __rcInitViews();
+      __rcInitTagCloud();
+      __rcInitFilters();
+      __rcInitExpand();
+      __rcInitBadges();
+      __rcInitMetrics();
+    }
+    window.__rcInitAll = __rcInitAll;
+
+    document.addEventListener('DOMContentLoaded', function () {
+      __rcInitAll();
+      __rcInitThemePickers();
+
+      // Reading-progress line + cursor spotlight (decorative, one-time wiring).
+      (function () {
+        var bar = document.getElementById('rc-progress-bar');
+        if (bar) {
+          var pending = false;
+          var update = function () {
+            pending = false;
+            var doc = document.documentElement;
+            var max = (doc.scrollHeight - window.innerHeight) || 1;
+            var p = Math.min(1, Math.max(0, window.scrollY / max));
+            bar.style.transform = 'scaleX(' + p + ')';
+          };
+          window.addEventListener('scroll', function () {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(update);
+          }, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        }
+        var spot = document.querySelector('.rc-spotlight');
+        if (spot && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          var queued = false, mx = 0, my = 0;
+          window.addEventListener('pointermove', function (e) {
+            mx = e.clientX; my = e.clientY;
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(function () {
+              queued = false;
+              spot.style.setProperty('--rc-mx', mx + 'px');
+              spot.style.setProperty('--rc-my', my + 'px');
+            });
+          }, { passive: true });
+        }
+      })();
+
+      // On mobile, the drawer is a DaisyUI checkbox. Swup swaps only #swup and
+      // never reloads the page, so after clicking a menu link the checkbox would
+      // stay checked and the drawer would remain open over the new view. Uncheck
+      // it whenever a menu link (anywhere in the mobile drawer) is activated.
+      (function () {
+        var toggle = document.getElementById('my-drawer');
+        if (!toggle) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.drawer a.rc-sidebar-link'), function (link) {
+          if (link.getAttribute('data-dr-inited')) return;
+          link.setAttribute('data-dr-inited', '1');
+          link.addEventListener('click', function () { toggle.checked = false; });
+        });
+      })();
+
+      // Re-run the per-page init after ANY content swap. Swup replaces the
+      // container node itself, so watching #swup alone is not reliable — watch
+      // the body but ignore the chrome that mutates every second (clock /
+      // weather) and any MathJax output. Swup's own hooks are a second,
+      // independent trigger, so a page can never stay invisible.
+      if (document.body && 'MutationObserver' in window && !__rcMotionWatcher) {
+        var mTimer = null;
+        var mathCooldown = 0;
+        __rcMotionWatcher = new MutationObserver(function (records) {
+          if (Date.now() < mathCooldown) return;
+          var relevant = false;
+          for (var i = 0; i < records.length; i++) {
+            var rec = records[i];
+            var t = rec.target;
+            // per-second clock/weather, decorative layers, MathJax output
+            if (t && t.nodeType === 1 && t.closest &&
+                t.closest('.rc-nav, .rc-progress, .rc-cloud, .rc-spotlight, mjx-container, mjx-assistive-mml, .MathJax')) {
+              continue;
+            }
+            var touched = [].concat(
+              Array.prototype.slice.call(rec.addedNodes || []),
+              Array.prototype.slice.call(rec.removedNodes || [])
+            );
+            var mathOnly = touched.length > 0;
+            for (var j = 0; j < touched.length; j++) {
+              var n = touched[j];
+              if (!(n.nodeType === 1 && n.matches && n.matches('mjx-container, mjx-assistive-mml, .MathJax'))) {
+                mathOnly = false;
+              }
+            }
+            if (mathOnly) continue;
+            relevant = true;
+          }
+          if (!relevant) return;
+          if (mTimer) clearTimeout(mTimer);
+          mTimer = window.setTimeout(function () {
+            __rcInitAll();
+            // Swallow the mutations typesetting itself produces (never call
+            // MathJax.typesetPromise() here — the clock would retrigger it).
+            mathCooldown = Date.now() + 900;
+            if (window.__rcProcessPost) { try { window.__rcProcessPost(); } catch (e) {} }
+          }, 60);
+        });
+        __rcMotionWatcher.observe(document.body, { childList: true, subtree: true });
+      }
+    });
+  </script>
+
+  <!-- Navbar info widget: live clock + weather (auto or custom city) -->
+  <script>
+    (function () {
+      if (!document.querySelector('.rc-nav-widget')) return;
+      var icons = document.querySelectorAll('.rc-w-icon');
+      var temps = document.querySelectorAll('.rc-w-temp');
+      var cities = document.querySelectorAll('.rc-w-city');
+      if (!icons.length) return;
+
+      function setWeather(i, t, c) {
+        icons.forEach(function (el) { el.textContent = i; });
+        temps.forEach(function (el) { el.textContent = t; });
+        cities.forEach(function (el) { el.textContent = c || ''; });
+      }
+      function weatherIcon(code) {
+        var m = { 0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'❄️',77:'❄️',80:'🌦',81:'🌧',82:'⛈',85:'🌨',86:'🌨',95:'⛈',96:'⛈',99:'⛈' };
+        return m[code] || '🌤';
+      }
+
+      // ---- live clock (computer time), all instances ----
+      var timeEls = document.querySelectorAll('.rc-time');
+      var dateEls = document.querySelectorAll('.rc-date');
+      function tick() {
+        var d = new Date();
+        var t = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        var dt = d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        timeEls.forEach(function (el) { el.textContent = t; });
+        dateEls.forEach(function (el) { el.textContent = dt; });
+      }
+      tick();
+      setInterval(tick, 15000);
+
+      // ---- weather by lat/lon ----
+      function fetchWeather(lat, lon, name) {
+        return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat +
+          '&longitude=' + lon + '&current_weather=true&timezone=auto')
+          .then(function (r) { return r.json(); })
+          .then(function (w) {
+            if (w.current_weather) setWeather(weatherIcon(w.current_weather.weathercode), Math.round(w.current_weather.temperature) + '°C', name);
+          });
+      }
+      // ---- geocode + set a custom city (persisted) ----
+      function setCustomCity(name) {
+        return fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(name) +
+          '&count=1&language=en&format=json')
+          .then(function (r) { return r.json(); })
+          .then(function (g) {
+            var res = g.results && g.results[0];
+            if (!res) throw new Error('not found');
+            var label = res.name + (res.country ? ', ' + res.country : '');
+            return fetchWeather(res.latitude, res.longitude, label).then(function () {
+              try { localStorage.setItem('rcWeather', JSON.stringify({ name: label, lat: res.latitude, lon: res.longitude })); } catch (e) {}
+            });
+          });
+      }
+      // ---- auto-detect via geolocation ----
+      function autoDetect() {
+        if (!('geolocation' in navigator)) { setWeather('🌤', '--°C', ''); return; }
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var lat = pos.coords.latitude, lon = pos.coords.longitude;
+          fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat +
+            '&longitude=' + lon + '&localityLanguage=en')
+            .then(function (r) { return r.json(); })
+            .then(function (geo) {
+              var cname = geo.city || geo.locality || geo.principalSubdivision || '';
+              return fetchWeather(lat, lon, cname);
+            })
+            .catch(function () { return fetchWeather(lat, lon, ''); });
+        }, function () { setWeather('🌤', '--°C', ''); }, { timeout: 8000, maximumAge: 600000 });
+      }
+
+      // ---- init: restore saved city, else auto-detect ----
+      var saved = null;
+      try { saved = localStorage.getItem('rcWeather'); } catch (e) {}
+      if (saved) {
+        try {
+          var s = JSON.parse(saved);
+          fetchWeather(s.lat, s.lon, s.name);
+        } catch (e) { autoDetect(); }
+      } else {
+        autoDetect();
+      }
+
+      // ---- city picker popover (per instance) ----
+      document.querySelectorAll('.rc-weather-wrap').forEach(function (wrap) {
+        var btn = wrap.querySelector('.rc-weather');
+        var pop = wrap.querySelector('.rc-widget-pop');
+        var input = wrap.querySelector('.rc-city-input');
+        var go = wrap.querySelector('.rc-city-go');
+        var auto = wrap.querySelector('.rc-city-auto');
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          pop.hidden = !pop.hidden;
+          if (!pop.hidden) { input.value = ''; input.placeholder = 'City (e.g. Berlin)'; input.focus(); }
+        });
+        pop.addEventListener('click', function (e) { e.stopPropagation(); });
+        go.addEventListener('click', function () {
+          var v = input.value.trim();
+          if (!v) return;
+          setCustomCity(v)
+            .then(function () { pop.hidden = true; })
+            .catch(function () { input.placeholder = 'City not found'; input.select(); });
+        });
+        auto.addEventListener('click', function () {
+          try { localStorage.removeItem('rcWeather'); } catch (e) {}
+          autoDetect();
+          pop.hidden = true;
+        });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go.click(); });
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) pop.hidden = true;
+        });
+      });
+    })();
+  </script>
+
+  <!-- Cookie consent -->
+  <script>
+    (function () {
+      var el = document.getElementById('rcCookie');
+      if (!el) return;
+      var KEY = 'rcCookieConsent';
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (saved) return;
+      el.hidden = false;
+      var close = function (v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        el.hidden = true;
+      };
+      var ok = document.getElementById('rcCookieAccept');
+      var no = document.getElementById('rcCookieReject');
+      if (ok) ok.addEventListener('click', function () { close('accepted'); });
+      if (no) no.addEventListener('click', function () { close('rejected'); });
+    })();
+  </script>
+
+  <!-- Swup: SPA-style partial navigation — swap only #swup so the fixed
+       sidebar / navbar never re-render. Falls back to normal full loads. -->
+  <script src="https://cdn.jsdelivr.net/npm/swup@4/dist/Swup.umd.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Swup === 'undefined' || !document.getElementById('swup')) return;
+      try {
+        var swup = new Swup({
+          containers: ['#swup'],
+          cache: false,
+          animateHistoryBrowsing: false,
+          linkSelector: 'a[href]:not([data-no-swup]):not([target="_blank"]):not([href^="#"]):not([href^="mailto:"]):not([href^="tel:"]):not([download])'
+        });
+        // Re-init the swapped page. Swup 4 exposes hook callbacks; `on()` is the
+        // legacy API. Both are wired so a navigation can never leave the new
+        // content invisible (reveal animations start from opacity 0).
+        var rcSwapTimer = null;
+        function rcAfterSwap() {
+          if (rcSwapTimer) clearTimeout(rcSwapTimer);
+          rcSwapTimer = window.setTimeout(function () {
+            if (window.__rcInitAll) window.__rcInitAll();
+            if (window.__rcProcessPost) { try { window.__rcProcessPost(); } catch (e) {} }
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+              try { window.MathJax.typesetPromise(); } catch (e) {}
+            }
+          }, 50);
+        }
+        if (swup.hooks && typeof swup.hooks.on === 'function') {
+          swup.hooks.on('content:replace', rcAfterSwap);
+          swup.hooks.on('page:view', rcAfterSwap);
+        }
+        if (typeof swup.on === 'function') {
+          swup.on('content:replace', rcAfterSwap);
+          swup.on('page:view', function () {
+            rcAfterSwap();
+            window.__rcSetActive && window.__rcSetActive();
+          });
+        }
+      } catch (e) { /* if Swup fails, normal navigation still works */ }
+    });
+  </script>
+
+  <!-- Global theme config (code collapse, …). Defined OUTSIDE the #swup container
+       so it survives a Swup navigation — the per-page inline <script> inside a
+       Swup container is NOT re-executed, which had silently disabled code folding. -->
+  <script>
+    window.themeConfig = {
+      code_collapse: {
+        enabled: true,
+        lines: 5
+      },
+      motion: {
+        background_animation: {
+          enabled: true,
+          opacity: 0.12,
+          count: 30,
+          speed: 1,
+          size: 20,
+          icons: ["⚛","⚗","⚙","✚","✦","◆","◉","◈","✳","∑","π","∞","∆","∴","λ","Ω","⊕","⊳","▣","✽","⟐","⁂"]
+        },
+        scroll_focus: {
+          enabled: true
+        },
+        reveal: {
+          enabled: true
+        }
+      },
+      features: {
+        citation_badges: true,
+        tag_cloud: true,
+        view_toggle: true,
+        post_toc: true
+      }
+    };
+  </script>
+
+  <!-- Altmetric + Dimensions citation badges. Loaded globally (when enabled) so
+       they are available on any page; __rcInitBadges() re-scans after a Swup
+       swap so newly-arrived publication cards render their badges. -->
+  
+  <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+  <script async src="https://integration-dimensions-badge.digital-science.com/static/com/badge.js" charset="utf-8"></script>
+  
+
+  <!-- Ambient background animation (falling science glyphs); self-gates on config. -->
+  <script src="/js/background.js"></script>
+
+  <!-- Loaded globally so the post content pipeline (math/code/tables) can be
+       re-run after a Swup navigation; post.js guards itself on non-post pages. -->
+  <script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script>
+  <script src="/js/post.js"></script>
+  <script src="/js/gp.js"></script>
+
+</body>
+</html>
