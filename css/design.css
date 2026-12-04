@@ -196,7 +196,27 @@ h1, h2, h3, h4, .rc-serif {
   padding: 1.5rem;
 }
 
-/* Optional cover image on article cards (set `cover:` in a post's front matter). */
+/* Cover card: image 70% + intro 30%, no meta/excerpt/tags.
+   Set `cover:` in a post's front matter to opt in. */
+.rc-card--cover {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.rc-card--cover .rc-card-cover {
+  flex: 0 0 70%;
+  aspect-ratio: auto;
+}
+.rc-card--cover .rc-card-cover-intro {
+  flex: 0 0 30%;
+  display: flex;
+  align-items: center;
+  padding: 1.15rem;
+}
+.rc-card--cover .rc-card-cover-intro h3 {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
 .rc-card-cover {
   aspect-ratio: 16 / 9;
   overflow: hidden;
