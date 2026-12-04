@@ -73,7 +73,7 @@ button { font-family: inherit; }
 
 /* The base theme forces a serif stack on headings — GitHubPlay is sans-serif. */
 .gp-hero-title, .gp-hero-subtitle, .gp-sec-title, .gp-card-title,
-.gp-news-title, .gp-main .rc-section-title {
+.gp-news-title, .gp-main .rc-section-title, #swup .rc-serif {
   font-family: Inter, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif !important;
 }
 
