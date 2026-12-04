@@ -1,242 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>Hexo+GitHub 免费个人博客搭建完整指南</title>
-    <url>/2026/07/31/Hexo-GitHub-%E5%85%8D%E8%B4%B9%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/</url>
-    <content><![CDATA[Hexo+GitHub 免费个人博客搭建完整指南
-一、准备工作1. 需要准备的账号&#x2F;平台
-
-
-项目
-用途
-链接
-
-
-
-GitHub 账号
-存放博客源码及 GitHub Pages 服务
-https://github.com
-
-
-Node.js
-Hexo 运行环境
-https://nodejs.org
-
-
-Git
-版本管理 &amp; SSH 密钥生成
-https://git-scm.com/download/win
-
-
-VS Code（可选）
-代码编辑推荐
-https://code.visualstudio.com
-
-
-
-二、环境安装与验证🟢 Step 1: 安装 Git下载地址👉 https://git-scm.com/download/win
-核心安装步骤
-双击下载的 .exe 安装程序
-重要勾选：在 “Adjusting your PATH environment” 选项中，勾选 “Use Git and optional Unix tools from the Windows Command Prompt”（确保 Git 加入 PATH）
-一路默认点击 Next 完成安装
-
-✅ 验证方法打开 PowerShell 或 CMD，输入：
-git --version
-
-预期输出示例： git version 2.45.0.windows.1
-若显示版本号 → ✅ Git 安装成功若提示 &#39;git&#39; 不是内部或外部命令 → ❌ 重新安装，确保勾选 Add to PATH
-
-🟢 Step 2: 安装 Node.js
-💡 推荐使用 LTS（长期稳定版），生产环境首选 LTS 版本
-
-下载地址👉 https://nodejs.org （选择 LTS 版本）
-核心安装步骤
-下载 Windows Installer（.msi）
-双击运行安装程序
-务必勾选 Add to PATH（让 npm 也能在全局使用）
-按默认选项完成安装
-
-✅ 验证方法打开新的 PowerShell&#x2F;CMD（必须新开窗口才能生效 PATH）：
-node -vnpm -v
-
-预期输出示例：
-v20.18.0   # Node 版本号10.8.2     # npm 版本号
-
-两个都显示版本号 → ✅ Node.js 安装成功
-
-⚠️ 如果 npm 安装慢，可设置镜像源加速：
-npm config set registry https://registry.npmmirror.com
-
-🟢 Step 3: 全局安装 Hexo CLI在终端执行：
-npm install -g hexo-cli
-
-✅ 验证方法hexo -v
-
-预期输出示例： hexo-cli: 6.3.0
-
-三、创建并初始化 Hexo 博客1. 创建项目目录mkdir hexo-blogcd hexo-blog
-
-2. 初始化博客hexo initnpm install
-
-3. 本地预览（关键验证！）hexo server# 或简写：hexo s
-
-终端应出现：
-INFO  Loading config: _config.ymlINFO  Start deploying...INFO  Hexo is running at http://localhost:4000 . Press Ctrl+C to stop.
-
-✅ 验证方式：浏览器访问 http://localhost:4000，如果能看到 Hexo 默认页面，说明本地环境一切正常！
-
-四、GitHub Pages 仓库配置1. 创建 GitHub 仓库
-登录 GitHub，点击右上角 + → New repository
-仓库名必须是：你的GitHub用户名.github.io（⚠️ 严格格式要求）
-选择 Public（GitHub Pages 不支持私有仓库）
-不要初始化 README、.gitignore 或 License（保持空白仓库）
-点击 Create repository
-
-示例：如果你的用户名是 Impossible0105，仓库名应为：Impossible0105.github.io
-2. 获取仓库地址创建成功后，点击 Code → 复制 HTTPS 地址（格式如：https://github.com/Impossible0105/Impossible0105.github.io）
-
-五、配置 Hexo 部署到 GitHub1. 编辑 _config.yml 配置文件在 Hexo 根目录找到 _config.yml，用记事本或 VS Code 打开，找到末尾的 deploy 部分，修改为：
-deploy:  type: git  repo: https://github.com/Impossible0105/Impossible0105.github.io.git  branch: main    # ⚠️ 根据实际分支填写（旧仓库可能是 master）
-
-替换示例：
-deploy:  type: git  repo: https://github.com/Impossible0105/Impossible0105.github.io.git  branch: main
-
-2. 安装 Git 部署插件npm install hexo-deployer-git --save
-
-
-六、SSH 密钥配置（推荐，更安全）1. 生成 SSH 密钥在终端执行（将邮箱替换为你的 GitHub 邮箱）：
-ssh-keygen -t ed25519 -C &quot;3072842929@qq.com&quot;
-
-一路回车使用默认路径（会生成两个文件：id_ed25519 和 id_ed25519.pub）。
-2. 添加公钥到 GitHub
-查看公钥内容：
-cat ~/.ssh/id_ed25519.pub
-
-复制所有内容（以 ssh-ed25519 ... 开头）
-
-登录 GitHub → Settings → SSH and GPG keys → New SSH key
-
-Title 随便填（如 Hexo Blog），Key 粘贴刚才复制的内容，保存
-
-
-3. ✅ 验证 SSH 连接ssh -T git@github.com
-
-预期成功输出：
-Hi username! You&#x27;ve successfully authenticated, but GitHub does not provide shell access.
-
-如果看到这样的提示 → ✅ SSH 配置成功！
-
-⚠️ 如果遇到权限错误，参考：GitHub 帮助文档 - Generating an SSH key
-
-
-七、首次部署到 GitHubhexo clean &amp;&amp; hexo generate &amp;&amp; hexo deploy# 或简写：hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
-
-等待部署完成后，访问：
-https://Impossible0105.github.io
-
-🎉 如果能看到博客页面，说明部署成功！
-
-八、安装 Butterfly 主题（美化博客）1. 克隆 Butterfly 主题进入 Hexo 根目录，执行：
-git clone -b master https://github.com/jerryc127/hexo-theme-butterfly.git themes/butterfly# 验证：themes 目录下应该多了 butterfly 文件夹ls themes/butterfly
-
-2. 切换主题打开 _config.yml，找到 theme: 行，修改为：
-theme: butterfly
-
-3. 安装主题依赖（必须！否则样式混乱）npm install hexo-renderer-pug hexo-renderer-stylus --save
-
-4. 本地预览主题效果hexo clean &amp;&amp; hexo s
-
-浏览器访问 http://localhost:4000，应该会看到漂亮的 Butterfly 主题界面。
-
-九、基础配置美化配置 Butterfly 主题文件打开 themes/butterfly/_config.yml，进行以下修改：
-1. 导航栏菜单menu:  首页: / || fas fa-home  文章归档: /archives/ || fa fa-archive  分类: /categories/ || fa fa-folder-open  标签: /tags/ || fa fa-tags  关于我: /about/ || fa fa-user  # 音乐: /music/ || fa fa-music  # 如需取消注释
-
-
-⚠️ 注意 YAML 格式：冒号后必须空一格，缩进用空格（不要用 Tab）
-
-2. 导航栏固定nav:  logo:  display_title: true  display_post_title: true  fixed: true  # 设为 true 则顶部导航固定在屏幕上方
-
-
-十、个人信息配置在 themes/butterfly/_config.yml 中配置：
-头像（带悬停旋转效果）avatar:  img: https://你的头像图片链接.jpg  # 替换为你要用的头像 URL  effect: true  # 鼠标悬停时头像会旋转
-
-侧边栏作者信息card_author:  enable: true  description: 一个正在学习的新手 💻  button:    enable: true    icon: fab fa-github    text: 我的GitHub    link: https://github.com/Impossible0105
-
-侧边栏公告card_announcement:  enable: true  content: 欢迎来到我的博客～ 记录学习与分享！
-
-主页副标题（打字机特效）subtitle:  enable: true  effect: true  typed_option:    strings:      - &quot;一个新手的 Hexo 博客&quot;      - &quot;记录学习日常&quot;      - &quot;分享技术笔记&quot;    typeSpeed: 50       # 打字速度（越小越快）    backSpeed: 30       # 回删速度    loop: true          # 循环播放  source: false  sub:    - &quot;一个新手的 Hexo 博客&quot;    - &quot;记录学习日常&quot;    - &quot;分享技术笔记&quot;
-
-
-十一、创建”关于我”页面在终端执行：
-hexo new page about
-
-这会生成 source/about/index.md 文件，打开后编辑内容：
----title: 关于我date: 2026-07-31 12:00:00---### 自我介绍大家好～我是一个 Hexo 新手，正在学习搭建个人博客，分享我的学习笔记和日常。### 联系方式- GitHub: [https://github.com/你的GitHub用户名](https://github.com/你的GitHub用户名)- 邮箱: 你的邮箱@example.com
-
-然后：
-hexo clean &amp;&amp; hexo s
-
-刷新浏览器可以看到新的”关于我”页面已生效。
-
-十二、发布最终版本所有配置完成后，再次部署：
-hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
-
-等待 1-2 分钟后，访问 https://你的GitHub用户名.github.io，即可看到你完全个性化的博客！
-
-十三、如何发布新文章# 创建一篇新文章hexo new &quot;我的第一篇博客&quot;# 或者直接在 VS Code 中编辑notepad source_posts\我的第一篇博客.md
-
-文章模板示例：
---- title: 我的第一篇原创博客date: 2026-07-31 12:00:00cover: https://你的图床链接/封面图.jpgtags: [Hexo, 新手笔记]categories: 学习记录---你好，这是我在 Hexo 上的第一篇文章！## 正文内容...![插图描述](https://你的图床链接/图片.jpg)
-
-
-十四、问题排查速查表
-
-
-现象
-可能原因
-解决方法
-
-
-
-git: &#39;clone&#39; is not a command
-Git 未安装或未加 PATH
-重新安装 Git，勾选 Add to PATH
-
-
-hexo: command not found
-Hexo 未全局安装
-运行 npm install -g hexo-cli
-
-
-本地能访问但访问不到 github.io
-部署失败或仓库名格式不对
-检查 _config.yml 中的 repo 和 branch，确认仓库名为 username.github.io
-
-
-页面样式错乱
-缺少主题依赖
-执行 npm install hexo-renderer-pug hexo-renderer-stylus --save
-
-
-SSH 连接被拒绝
-公钥未添加
-在 GitHub Settings → SSH Keys 添加你的公钥
-
-
-部署速度慢
-npm 源慢
-设置镜像 npm config set registry https://registry.npmmirror.com
-
-
-
-十五、图床配置参考如需上传图片到网络（用于博客封面和图片），可以参考：👉 搭建图床存储个人文件 - PicGo
-常用方案：PicGo + 阿里云 OSS &#x2F; 图床小程序等，上传后即可得到可直接使用的图片链接。
-
-✅ 至此，你的 Hexo + GitHub 博客已成功搭建！
-后续可以进一步定制：添加评论系统、统计访问量、绑定自定义域名、使用更高级的主题等。Happy blogging! 🚀
-]]></content>
-  </entry>
-  <entry>
     <title>Super Productivity: 平替Microsoft ToDo开源待办和时间记录工具</title>
     <url>/2026/11/21/Super-Productivity-%E5%BE%85%E5%8A%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/</url>
     <content><![CDATA[
@@ -561,68 +325,240 @@ Debian、Ubuntu、Fedora、openSUSE
       </tags>
   </entry>
   <entry>
-    <title>eDesktop：桌面越堆越乱？让这只小猫帮你整理，顺便管起待办和专注</title>
-    <url>/2026/11/21/eDesktop-%E6%A1%8C%E9%9D%A2%E6%95%B4%E7%90%86%E4%B8%8E%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/</url>
-    <content><![CDATA[
-一句话定位：把乱糟糟的桌面收进收纳盒，再让一只叫小栖的桌宠帮你记待办、管专注，Windows 上的开源桌面整理工具。
+    <title>Hexo+GitHub 免费个人博客搭建完整指南</title>
+    <url>/2026/07/31/Hexo-GitHub-%E5%85%8D%E8%B4%B9%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/</url>
+    <content><![CDATA[Hexo+GitHub 免费个人博客搭建完整指南
+一、准备工作1. 需要准备的账号&#x2F;平台
 
-一、它是什么，为什么值得看桌面文件越攒越多，想整理又懒得一遍遍打开资源管理器——把文件拖进这个文件夹、再拖回那个文件夹，整理一次够累半天。eDesktop 就是冲着这个麻烦来的。
-它是一个 Windows 10&#x2F;11 上的桌面效率工具，把收纳盒、便签、待办、番茄钟做成了可以直接摆在桌面上的组件，组件能自由拖动、缩放、跨显示器摆放。后来作者又往里面加了一只叫「小栖」的桌宠，除了陪在桌面上，还能听懂你说话：说一句”帮我整理桌面”，它会先给一份整理方案，你确认之后才动手移文件；说”二十分钟后提醒我取快递”，就真的会写进待办。
-项目用 Electron + React + TypeScript 编写，MIT 开源、完全免费，数据全部留在你自己的电脑上。
-二、核心亮点
-桌面整理不用再开资源管理器：收纳盒可以收纳文件、文件夹、快捷方式和系统图标，拖动排序、双击打开。桌面从”堆着一堆图标”变成”东西有地方放”，这是最直接解决痛点的一条。
 
-先给方案，你确认了才动文件：对小栖说”帮我整理桌面”，它会参考已有收纳盒的名字和内容，给出每个文件该去哪、为什么这么分。你点确认之后才会真正移动，不想动的文件在预览里取消勾选就行。整理工具最怕的就是”一键全自动”，这个设计让人放心。
-
-一只听得懂话的桌宠，不只是摆件：除了文字聊天，按 Ctrl+Alt+V 可以直接开口说话，回复在桌面气泡里显示。记待办、设提醒、改天气播报、开番茄钟，都能用一句话完成，还支持接着补充——“提醒我取快递”说漏了时间，再补一句”二十分钟后”即可。
-
-数据全在自己手里，录音不落盘：设置、待办、聊天、记忆、缓存和离线语音模型都放在程序旁的 data 文件夹，软件放哪个盘，数据就跟到哪个盘。录音只在内存里处理、不保存音频，识别出的文字按聊天记录存本地；对话发往本机 Ollama，推理在本机完成。
-
-布局能存快照，多屏也能摆：在控制中心可以把当前布局和配置存成快照，需要时恢复；组件支持跨显示器摆放，窗口位置和图标位置都有对应处理。
+项目
+用途
+链接
 
 
 
-⚠️ 使用前提与避坑：只支持 Windows 10&#x2F;11 x64，没有 macOS 和 Linux 版。桌宠的聊天和桌面整理功能需要本机先装好 Ollama 并准备一个聊天模型，没装的话便签、待办、番茄钟这些组件照常能用，但语音交互和整理桌面用不了。语音功能首次会下载约 229 MB 的离线识别模型，之后无需 API Key。软件没有商业代码签名，Windows 可能弹 SmartScreen 提示，请从官方 Release 下载并核对附带的 SHA-256 校验值。收纳盒移动的是真实文件，不是软链接。
+GitHub 账号
+存放博客源码及 GitHub Pages 服务
+https://github.com
 
-三、实际体验：几个真实场景下面几个场景按项目官方文档和 v1.2.0 的更新说明整理，具体表现以你本机运行效果为准。
-场景一：桌面文件堆成山桌面上散着 PDF、Word、截图和一堆下载来的压缩包，一个个归类太费神。把话说给小栖听——“帮我整理桌面”，它会先扫描桌面，给出一份方案：每个文件放进哪个收纳盒、分类的理由是什么，预览里都能看得到。
-判断依据不只是文件名。PDF、DOCX、TXT、Markdown 和 CSV 还会读取少量正文作为参考，所以一份文件名很长、没写”简历”的求职材料，也能结合内容判断出该放进”工作”。目录整体收纳，不会递归翻里面的文件，desktop.ini 这类系统配置会被直接略过。
-分得不合适的，取消勾选，或者补一句”按项目整理”重新生成。拿不准的项目可以先留在桌面，不用勉强归类。
 
-场景二：随手记点东西桌面上的便签组件适合临时记，待办组件可以分组安排。想快速加一条，直接对小栖说”二十分钟后提醒我取快递”，它会写进待办的”临时安排”分组。接着说”还是改成半小时吧”，改的就是刚才那一条，不用重新描述。
-习惯也能记下来：”以后写代码 45 分钟，看书 25 分钟”，下次直接沿用；说”这次 20 分钟”只影响当前这一次，不会覆盖掉习惯。这些记忆在控制中心 → 小铃铛 → 小栖记住的事里可以逐条查看和忘记，原话来源也一并留着。
+Node.js
+Hexo 运行环境
+https://nodejs.org
 
-场景三：不想打字，直接说按 Ctrl+Alt+V 开始录音，再按一次结束并自动发送，小栖会竖起耳朵、声波随音量变化，回复直接出现在桌面气泡里。按 Esc 或点 × 可以取消，每次最多录音一分钟。
-说一句”陪我专注一刻钟”，番茄钟就启动了，专注和休息结束时都有提醒，提醒声音可以关闭。需要留意的是，番茄钟目前支持立即开始、停止和查询，暂不支持预约未来某个时间开始。另外，应用退出或桌宠关闭期间是不会弹出提醒的，别指望它当后台常驻的提醒器。
 
-场景四：管好桌面的一切组件的开关、新建收纳盒、调整桌宠、管理快照，都在系统托盘 → 控制中心里完成，不用在桌面上到处找设置入口。
+Git
+版本管理 &amp; SSH 密钥生成
+https://git-scm.com/download/win
 
-所有组件都可以拖动、缩放、跨屏摆放，不喜欢回复太长，也能在小铃铛 → 聊天偏好里改称呼、回复长短和追问方式——直接告诉小栖”以后叫我小李，回答短一点，不要追问我”也行，两种入口改的是同一份偏好。偶尔想多听一点，说”这次详细一点”，不会把平时的偏好一起改掉。
-四、适合谁 &#x2F; 不适合谁适合想要整理桌面、又不想在资源管理器里反复拖拽的人；想要一个统一的待办和专注入口、顺手用语音操作的 Windows 用户；在意数据存放位置、希望软件完全本地运行的人。
-不太适合非 Windows 用户——目前只有 Windows 10&#x2F;11 x64 版。如果你的桌面本来就很干净，只需要个待办清单，那用更轻量的工具就够，没必要装一个 Electron 应用。项目还比较年轻（仓库 2026 年 8 月建立，目前 star 和 fork 都不多），功能在快速迭代，遇到边界情况建议直接提 Issue，作者的响应和文档的细致程度都能看出是认真在做。
-五、获取与下载
-GitHub 仓库：https://github.com/six486486/eDesktop
-版本：当前最新为 v1.2.0（2026-09-14 发布，主题”小栖会整理桌面了”）
-支持平台：Windows 10 &#x2F; 11 x64
-安装方式：下载便携 ZIP（eDesktop-1.2.0-windows-x64.zip，约 150 MB），完整解压后运行 eDesktop.exe，整个文件夹都要保留。无需安装，也附带 .sha256 校验文件。
 
-想用桌宠的话，额外两步：
+VS Code（可选）
+代码编辑推荐
+https://code.visualstudio.com
 
-安装并启动 Ollama，准备一个聊天模型，小栖会自动连接本机默认服务。
-首次使用语音功能时，按 Ctrl+Alt+V 触发约 229 MB 离线识别模型下载，完成后再按一次开始录音。
 
-从旧版升级：先从系统托盘正常退出，替换程序文件时务必保留自己的 data 文件夹——里面是你的设置、待办、聊天记录和收纳文件。移动软件时携带整个文件夹；如果开启了开机启动，移动后请关闭再重新开启一次，让 Windows 记录新路径。
-从源码运行：需要 Node.js 22.13 或更高版本（建议 24），技术栈是 Electron、React、TypeScript 和 Vite。
-git clone https://github.com/six486486/eDesktop.gitcd eDesktopnpm installnpm run dev
 
-打包成便携 ZIP 用 npm run package:portable。打包前先退出正在运行的 eDesktop，分发包不会包含个人数据。
+二、环境安装与验证🟢 Step 1: 安装 Git下载地址👉 https://git-scm.com/download/win
+核心安装步骤
+双击下载的 .exe 安装程序
+重要勾选：在 “Adjusting your PATH environment” 选项中，勾选 “Use Git and optional Unix tools from the Windows Command Prompt”（确保 Git 加入 PATH）
+一路默认点击 Next 完成安装
 
-如果你也在用 eDesktop，欢迎在评论区聊聊你的桌面配置、小栖的模型选了哪个，或者遇到的踩坑经历。
+✅ 验证方法打开 PowerShell 或 CMD，输入：
+git --version
+
+预期输出示例： git version 2.45.0.windows.1
+若显示版本号 → ✅ Git 安装成功若提示 &#39;git&#39; 不是内部或外部命令 → ❌ 重新安装，确保勾选 Add to PATH
+
+🟢 Step 2: 安装 Node.js
+💡 推荐使用 LTS（长期稳定版），生产环境首选 LTS 版本
+
+下载地址👉 https://nodejs.org （选择 LTS 版本）
+核心安装步骤
+下载 Windows Installer（.msi）
+双击运行安装程序
+务必勾选 Add to PATH（让 npm 也能在全局使用）
+按默认选项完成安装
+
+✅ 验证方法打开新的 PowerShell&#x2F;CMD（必须新开窗口才能生效 PATH）：
+node -vnpm -v
+
+预期输出示例：
+v20.18.0   # Node 版本号10.8.2     # npm 版本号
+
+两个都显示版本号 → ✅ Node.js 安装成功
+
+⚠️ 如果 npm 安装慢，可设置镜像源加速：
+npm config set registry https://registry.npmmirror.com
+
+🟢 Step 3: 全局安装 Hexo CLI在终端执行：
+npm install -g hexo-cli
+
+✅ 验证方法hexo -v
+
+预期输出示例： hexo-cli: 6.3.0
+
+三、创建并初始化 Hexo 博客1. 创建项目目录mkdir hexo-blogcd hexo-blog
+
+2. 初始化博客hexo initnpm install
+
+3. 本地预览（关键验证！）hexo server# 或简写：hexo s
+
+终端应出现：
+INFO  Loading config: _config.ymlINFO  Start deploying...INFO  Hexo is running at http://localhost:4000 . Press Ctrl+C to stop.
+
+✅ 验证方式：浏览器访问 http://localhost:4000，如果能看到 Hexo 默认页面，说明本地环境一切正常！
+
+四、GitHub Pages 仓库配置1. 创建 GitHub 仓库
+登录 GitHub，点击右上角 + → New repository
+仓库名必须是：你的GitHub用户名.github.io（⚠️ 严格格式要求）
+选择 Public（GitHub Pages 不支持私有仓库）
+不要初始化 README、.gitignore 或 License（保持空白仓库）
+点击 Create repository
+
+示例：如果你的用户名是 Impossible0105，仓库名应为：Impossible0105.github.io
+2. 获取仓库地址创建成功后，点击 Code → 复制 HTTPS 地址（格式如：https://github.com/Impossible0105/Impossible0105.github.io）
+
+五、配置 Hexo 部署到 GitHub1. 编辑 _config.yml 配置文件在 Hexo 根目录找到 _config.yml，用记事本或 VS Code 打开，找到末尾的 deploy 部分，修改为：
+deploy:  type: git  repo: https://github.com/Impossible0105/Impossible0105.github.io.git  branch: main    # ⚠️ 根据实际分支填写（旧仓库可能是 master）
+
+替换示例：
+deploy:  type: git  repo: https://github.com/Impossible0105/Impossible0105.github.io.git  branch: main
+
+2. 安装 Git 部署插件npm install hexo-deployer-git --save
+
+
+六、SSH 密钥配置（推荐，更安全）1. 生成 SSH 密钥在终端执行（将邮箱替换为你的 GitHub 邮箱）：
+ssh-keygen -t ed25519 -C &quot;3072842929@qq.com&quot;
+
+一路回车使用默认路径（会生成两个文件：id_ed25519 和 id_ed25519.pub）。
+2. 添加公钥到 GitHub
+查看公钥内容：
+cat ~/.ssh/id_ed25519.pub
+
+复制所有内容（以 ssh-ed25519 ... 开头）
+
+登录 GitHub → Settings → SSH and GPG keys → New SSH key
+
+Title 随便填（如 Hexo Blog），Key 粘贴刚才复制的内容，保存
+
+
+3. ✅ 验证 SSH 连接ssh -T git@github.com
+
+预期成功输出：
+Hi username! You&#x27;ve successfully authenticated, but GitHub does not provide shell access.
+
+如果看到这样的提示 → ✅ SSH 配置成功！
+
+⚠️ 如果遇到权限错误，参考：GitHub 帮助文档 - Generating an SSH key
+
+
+七、首次部署到 GitHubhexo clean &amp;&amp; hexo generate &amp;&amp; hexo deploy# 或简写：hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
+
+等待部署完成后，访问：
+https://Impossible0105.github.io
+
+🎉 如果能看到博客页面，说明部署成功！
+
+八、安装 Butterfly 主题（美化博客）1. 克隆 Butterfly 主题进入 Hexo 根目录，执行：
+git clone -b master https://github.com/jerryc127/hexo-theme-butterfly.git themes/butterfly# 验证：themes 目录下应该多了 butterfly 文件夹ls themes/butterfly
+
+2. 切换主题打开 _config.yml，找到 theme: 行，修改为：
+theme: butterfly
+
+3. 安装主题依赖（必须！否则样式混乱）npm install hexo-renderer-pug hexo-renderer-stylus --save
+
+4. 本地预览主题效果hexo clean &amp;&amp; hexo s
+
+浏览器访问 http://localhost:4000，应该会看到漂亮的 Butterfly 主题界面。
+
+九、基础配置美化配置 Butterfly 主题文件打开 themes/butterfly/_config.yml，进行以下修改：
+1. 导航栏菜单menu:  首页: / || fas fa-home  文章归档: /archives/ || fa fa-archive  分类: /categories/ || fa fa-folder-open  标签: /tags/ || fa fa-tags  关于我: /about/ || fa fa-user  # 音乐: /music/ || fa fa-music  # 如需取消注释
+
+
+⚠️ 注意 YAML 格式：冒号后必须空一格，缩进用空格（不要用 Tab）
+
+2. 导航栏固定nav:  logo:  display_title: true  display_post_title: true  fixed: true  # 设为 true 则顶部导航固定在屏幕上方
+
+
+十、个人信息配置在 themes/butterfly/_config.yml 中配置：
+头像（带悬停旋转效果）avatar:  img: https://你的头像图片链接.jpg  # 替换为你要用的头像 URL  effect: true  # 鼠标悬停时头像会旋转
+
+侧边栏作者信息card_author:  enable: true  description: 一个正在学习的新手 💻  button:    enable: true    icon: fab fa-github    text: 我的GitHub    link: https://github.com/Impossible0105
+
+侧边栏公告card_announcement:  enable: true  content: 欢迎来到我的博客～ 记录学习与分享！
+
+主页副标题（打字机特效）subtitle:  enable: true  effect: true  typed_option:    strings:      - &quot;一个新手的 Hexo 博客&quot;      - &quot;记录学习日常&quot;      - &quot;分享技术笔记&quot;    typeSpeed: 50       # 打字速度（越小越快）    backSpeed: 30       # 回删速度    loop: true          # 循环播放  source: false  sub:    - &quot;一个新手的 Hexo 博客&quot;    - &quot;记录学习日常&quot;    - &quot;分享技术笔记&quot;
+
+
+十一、创建”关于我”页面在终端执行：
+hexo new page about
+
+这会生成 source/about/index.md 文件，打开后编辑内容：
+---title: 关于我date: 2026-07-31 12:00:00---### 自我介绍大家好～我是一个 Hexo 新手，正在学习搭建个人博客，分享我的学习笔记和日常。### 联系方式- GitHub: [https://github.com/你的GitHub用户名](https://github.com/你的GitHub用户名)- 邮箱: 你的邮箱@example.com
+
+然后：
+hexo clean &amp;&amp; hexo s
+
+刷新浏览器可以看到新的”关于我”页面已生效。
+
+十二、发布最终版本所有配置完成后，再次部署：
+hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
+
+等待 1-2 分钟后，访问 https://你的GitHub用户名.github.io，即可看到你完全个性化的博客！
+
+十三、如何发布新文章# 创建一篇新文章hexo new &quot;我的第一篇博客&quot;# 或者直接在 VS Code 中编辑notepad source_posts\我的第一篇博客.md
+
+文章模板示例：
+--- title: 我的第一篇原创博客date: 2026-07-31 12:00:00cover: https://你的图床链接/封面图.jpgtags: [Hexo, 新手笔记]categories: 学习记录---你好，这是我在 Hexo 上的第一篇文章！## 正文内容...![插图描述](https://你的图床链接/图片.jpg)
+
+
+十四、问题排查速查表
+
+
+现象
+可能原因
+解决方法
+
+
+
+git: &#39;clone&#39; is not a command
+Git 未安装或未加 PATH
+重新安装 Git，勾选 Add to PATH
+
+
+hexo: command not found
+Hexo 未全局安装
+运行 npm install -g hexo-cli
+
+
+本地能访问但访问不到 github.io
+部署失败或仓库名格式不对
+检查 _config.yml 中的 repo 和 branch，确认仓库名为 username.github.io
+
+
+页面样式错乱
+缺少主题依赖
+执行 npm install hexo-renderer-pug hexo-renderer-stylus --save
+
+
+SSH 连接被拒绝
+公钥未添加
+在 GitHub Settings → SSH Keys 添加你的公钥
+
+
+部署速度慢
+npm 源慢
+设置镜像 npm config set registry https://registry.npmmirror.com
+
+
+
+十五、图床配置参考如需上传图片到网络（用于博客封面和图片），可以参考：👉 搭建图床存储个人文件 - PicGo
+常用方案：PicGo + 阿里云 OSS &#x2F; 图床小程序等，上传后即可得到可直接使用的图片链接。
+
+✅ 至此，你的 Hexo + GitHub 博客已成功搭建！
+后续可以进一步定制：添加评论系统、统计访问量、绑定自定义域名、使用更高级的主题等。Happy blogging! 🚀
 ]]></content>
-      <tags>
-        <tag>资源库</tag>
-        <tag>软件推荐</tag>
-      </tags>
   </entry>
   <entry>
     <title>多模态学习系列-强化学习</title>
@@ -685,5 +621,69 @@ KTO：适用于正负样本不均衡。适用于安全对齐，主要是输出�
 偏好对齐与安全对齐DPO进行人类偏好对齐：构造”问题-choose回答-reject回答”，提升优质回答相对劣质回答的对数概率，同时加入KL散度约束防止跑偏。
 KTO进行安全对齐：针对每一条样本进行二分类：安全回归或有害违规。适配安全对齐场景
 ]]></content>
+  </entry>
+  <entry>
+    <title>eDesktop：桌面越堆越乱？让这只小猫帮你整理，顺便管起待办和专注</title>
+    <url>/2026/11/21/eDesktop-%E6%A1%8C%E9%9D%A2%E6%95%B4%E7%90%86%E4%B8%8E%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/</url>
+    <content><![CDATA[
+一句话定位：把乱糟糟的桌面收进收纳盒，再让一只叫小栖的桌宠帮你记待办、管专注，Windows 上的开源桌面整理工具。
+
+一、它是什么，为什么值得看桌面文件越攒越多，想整理又懒得一遍遍打开资源管理器——把文件拖进这个文件夹、再拖回那个文件夹，整理一次够累半天。eDesktop 就是冲着这个麻烦来的。
+它是一个 Windows 10&#x2F;11 上的桌面效率工具，把收纳盒、便签、待办、番茄钟做成了可以直接摆在桌面上的组件，组件能自由拖动、缩放、跨显示器摆放。后来作者又往里面加了一只叫「小栖」的桌宠，除了陪在桌面上，还能听懂你说话：说一句”帮我整理桌面”，它会先给一份整理方案，你确认之后才动手移文件；说”二十分钟后提醒我取快递”，就真的会写进待办。
+项目用 Electron + React + TypeScript 编写，MIT 开源、完全免费，数据全部留在你自己的电脑上。
+二、核心亮点
+桌面整理不用再开资源管理器：收纳盒可以收纳文件、文件夹、快捷方式和系统图标，拖动排序、双击打开。桌面从”堆着一堆图标”变成”东西有地方放”，这是最直接解决痛点的一条。
+
+先给方案，你确认了才动文件：对小栖说”帮我整理桌面”，它会参考已有收纳盒的名字和内容，给出每个文件该去哪、为什么这么分。你点确认之后才会真正移动，不想动的文件在预览里取消勾选就行。整理工具最怕的就是”一键全自动”，这个设计让人放心。
+
+一只听得懂话的桌宠，不只是摆件：除了文字聊天，按 Ctrl+Alt+V 可以直接开口说话，回复在桌面气泡里显示。记待办、设提醒、改天气播报、开番茄钟，都能用一句话完成，还支持接着补充——“提醒我取快递”说漏了时间，再补一句”二十分钟后”即可。
+
+数据全在自己手里，录音不落盘：设置、待办、聊天、记忆、缓存和离线语音模型都放在程序旁的 data 文件夹，软件放哪个盘，数据就跟到哪个盘。录音只在内存里处理、不保存音频，识别出的文字按聊天记录存本地；对话发往本机 Ollama，推理在本机完成。
+
+布局能存快照，多屏也能摆：在控制中心可以把当前布局和配置存成快照，需要时恢复；组件支持跨显示器摆放，窗口位置和图标位置都有对应处理。
+
+
+
+⚠️ 使用前提与避坑：只支持 Windows 10&#x2F;11 x64，没有 macOS 和 Linux 版。桌宠的聊天和桌面整理功能需要本机先装好 Ollama 并准备一个聊天模型，没装的话便签、待办、番茄钟这些组件照常能用，但语音交互和整理桌面用不了。语音功能首次会下载约 229 MB 的离线识别模型，之后无需 API Key。软件没有商业代码签名，Windows 可能弹 SmartScreen 提示，请从官方 Release 下载并核对附带的 SHA-256 校验值。收纳盒移动的是真实文件，不是软链接。
+
+三、实际体验：几个真实场景下面几个场景按项目官方文档和 v1.2.0 的更新说明整理，具体表现以你本机运行效果为准。
+场景一：桌面文件堆成山桌面上散着 PDF、Word、截图和一堆下载来的压缩包，一个个归类太费神。把话说给小栖听——“帮我整理桌面”，它会先扫描桌面，给出一份方案：每个文件放进哪个收纳盒、分类的理由是什么，预览里都能看得到。
+判断依据不只是文件名。PDF、DOCX、TXT、Markdown 和 CSV 还会读取少量正文作为参考，所以一份文件名很长、没写”简历”的求职材料，也能结合内容判断出该放进”工作”。目录整体收纳，不会递归翻里面的文件，desktop.ini 这类系统配置会被直接略过。
+分得不合适的，取消勾选，或者补一句”按项目整理”重新生成。拿不准的项目可以先留在桌面，不用勉强归类。
+
+场景二：随手记点东西桌面上的便签组件适合临时记，待办组件可以分组安排。想快速加一条，直接对小栖说”二十分钟后提醒我取快递”，它会写进待办的”临时安排”分组。接着说”还是改成半小时吧”，改的就是刚才那一条，不用重新描述。
+习惯也能记下来：”以后写代码 45 分钟，看书 25 分钟”，下次直接沿用；说”这次 20 分钟”只影响当前这一次，不会覆盖掉习惯。这些记忆在控制中心 → 小铃铛 → 小栖记住的事里可以逐条查看和忘记，原话来源也一并留着。
+
+场景三：不想打字，直接说按 Ctrl+Alt+V 开始录音，再按一次结束并自动发送，小栖会竖起耳朵、声波随音量变化，回复直接出现在桌面气泡里。按 Esc 或点 × 可以取消，每次最多录音一分钟。
+说一句”陪我专注一刻钟”，番茄钟就启动了，专注和休息结束时都有提醒，提醒声音可以关闭。需要留意的是，番茄钟目前支持立即开始、停止和查询，暂不支持预约未来某个时间开始。另外，应用退出或桌宠关闭期间是不会弹出提醒的，别指望它当后台常驻的提醒器。
+
+场景四：管好桌面的一切组件的开关、新建收纳盒、调整桌宠、管理快照，都在系统托盘 → 控制中心里完成，不用在桌面上到处找设置入口。
+
+所有组件都可以拖动、缩放、跨屏摆放，不喜欢回复太长，也能在小铃铛 → 聊天偏好里改称呼、回复长短和追问方式——直接告诉小栖”以后叫我小李，回答短一点，不要追问我”也行，两种入口改的是同一份偏好。偶尔想多听一点，说”这次详细一点”，不会把平时的偏好一起改掉。
+四、适合谁 &#x2F; 不适合谁适合想要整理桌面、又不想在资源管理器里反复拖拽的人；想要一个统一的待办和专注入口、顺手用语音操作的 Windows 用户；在意数据存放位置、希望软件完全本地运行的人。
+不太适合非 Windows 用户——目前只有 Windows 10&#x2F;11 x64 版。如果你的桌面本来就很干净，只需要个待办清单，那用更轻量的工具就够，没必要装一个 Electron 应用。项目还比较年轻（仓库 2026 年 8 月建立，目前 star 和 fork 都不多），功能在快速迭代，遇到边界情况建议直接提 Issue，作者的响应和文档的细致程度都能看出是认真在做。
+五、获取与下载
+GitHub 仓库：https://github.com/six486486/eDesktop
+版本：当前最新为 v1.2.0（2026-09-14 发布，主题”小栖会整理桌面了”）
+支持平台：Windows 10 &#x2F; 11 x64
+安装方式：下载便携 ZIP（eDesktop-1.2.0-windows-x64.zip，约 150 MB），完整解压后运行 eDesktop.exe，整个文件夹都要保留。无需安装，也附带 .sha256 校验文件。
+
+想用桌宠的话，额外两步：
+
+安装并启动 Ollama，准备一个聊天模型，小栖会自动连接本机默认服务。
+首次使用语音功能时，按 Ctrl+Alt+V 触发约 229 MB 离线识别模型下载，完成后再按一次开始录音。
+
+从旧版升级：先从系统托盘正常退出，替换程序文件时务必保留自己的 data 文件夹——里面是你的设置、待办、聊天记录和收纳文件。移动软件时携带整个文件夹；如果开启了开机启动，移动后请关闭再重新开启一次，让 Windows 记录新路径。
+从源码运行：需要 Node.js 22.13 或更高版本（建议 24），技术栈是 Electron、React、TypeScript 和 Vite。
+git clone https://github.com/six486486/eDesktop.gitcd eDesktopnpm installnpm run dev
+
+打包成便携 ZIP 用 npm run package:portable。打包前先退出正在运行的 eDesktop，分发包不会包含个人数据。
+
+如果你也在用 eDesktop，欢迎在评论区聊聊你的桌面配置、小栖的模型选了哪个，或者遇到的踩坑经历。
+]]></content>
+      <tags>
+        <tag>资源库</tag>
+        <tag>软件推荐</tag>
+      </tags>
   </entry>
 </search>

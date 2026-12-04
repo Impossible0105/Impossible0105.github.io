@@ -543,3 +543,6 @@ footer a { color: var(--gp-green); }
   .gp-news-summary { max-width: 62%; }
   .gp-main { padding-left: 12px; padding-right: 12px; }
 }
+
+/* Brand avatar replaces the GitHub icon next to the site name */
+.gp-brand-img { display: block; object-fit: cover; background: transparent; color: inherit; }
