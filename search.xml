@@ -1,179 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>Super Productivity：不注册、不联网也能用，待办和时间记录一个开源工具全包了</title>
-    <url>/2026/11/21/Super-Productivity-%E5%BE%85%E5%8A%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/</url>
-    <content><![CDATA[
-一句话定位：把待办清单、时间记录和每日日程收进一个软件，离线优先、不用注册、数据全在本地，个人专注工作的开源效率工具。
-
-一、它是什么，为什么值得看管理一天的工作，往往要开两三个软件：一个记待办，一个记时间，再看眼日历排计划。更烦的是，主流的这类工具基本都要注册账号，数据放在别人的服务器上，想用高级功能还得开会员——功能是现成的，但总感觉被”租”着用。
-Super Productivity 就是冲着这个别扭来的。它是一个面向个人专注工作的效率工具，把待办清单、时间记录、每日日程规划三件事合成一套流程：记下任务、排到当天时间轴上、挑一个开始专注计时、一天结束复盘并导出工时。从 2017 年做到现在，MIT 开源、完全免费，所有功能都没有会员门槛。
-它明确不是给团队协作用的，定位就是”一个人的工作”。这一点反而让设计更纯粹：不用考虑权限、分配、看板协作那些复杂的东西，只管把你自己一天的事理顺。
-二、核心亮点
-不注册、不联网也能用，数据在自己手里：离线优先设计，不需要账号，不收集任何数据，所有内容默认留在本机。你决定数据存哪里——这是它和 Todoist、TickTick 这类工具最根本的区别，也是”自己的工具”和”租来的工具”的分界线。
-
-待办、计时、日程，一套流程串起来：记下任务 → 拖到当天时间轴 → 开始专注计时 → 结束复盘，四个动作在同一个界面里完成。日程视图会把任务和你的日历事件并排显示，一眼能看出时间够不够用，不用在任务软件和日历之间来回切。
-
-专注模式不止番茄钟：除了 Pomodoro，还有 Flowtime（流动计时）和普通倒计时三种模式可选。配合休息提醒（到点提醒你离开）、抗拖延功能和个人数据统计，帮你看清自己的工作习惯哪里需要调整——不只是计时，更像是在帮你养成节奏。
-
-从 Jira、GitHub 直接把任务拉进来：支持 Jira、GitHub、GitLab、Gitea、Trello、Linear、ClickUp、OpenProject、Redmine、Azure DevOps 等，能自动导入分配给你的任务，在本地排好细节，改完状态再自动写回工作日志，状态一变还会立刻通知你。开发者用起来基本不用手工搬任务。
-
-同步自己说了算，还能自己搭服务：除了 Dropbox 和 WebDAV，它有自己的 SuperSync 同步服务，端到端加密，密码只有你持有，还支持自己部署服务端。不想把数据交给第三方，这条路是通的。
-
-
-
-⚠️ 使用前提与避坑：Web 版功能有限制（离线、快捷键、桌面集成等方面不如桌面版），建议优先用桌面版或各平台原生应用。Windows 安装包体积较大，约 249 MB（Electron 应用，属正常体量）。接入 Jira、GitHub 等任务源需要对应服务的账号和网络。SuperSync 需要自己配置，也可以只用 WebDAV 或 Dropbox。界面完整支持简体中文，装好后在设置里切换即可。面向个人使用，没有团队协作功能——需要多人分配任务的话它不合适。
-
-三、实际体验：几个真实场景下面按官方文档和 v20.0.0 的更新说明整理，具体表现以你本机运行效果为准。
-先看一段完整的操作演示，从记任务到专注计时的过程：
-
-场景一：随手记下任务支持自然语言快速输入，打一句话就能把任务和时间一起设好。比如输入 Call Anna @tomorrow 3pm，日期和时间会自动识别并填进去，不用切输入框去挑日期。
-任务的整理维度比较全：子任务、项目、标签、颜色标记都能用。v20.0.0 还加入了智能列表和多标签筛选，视图编辑器重做，支持规则标签和置顶视图，找任务比之前更顺手。
-
-场景二：规划一天打开计划器，把今天要做的任务拖到时间轴上，任务会和日历事件并排显示。这样能直观看出哪些时段被会议占满、剩下的时间够不够排下手里的活，排不开时自然会暴露出来。
-看板方面，内置了 Kanban 和艾森豪威尔矩阵，也可以自己建看板。v20.0.0 起还能从任务的项目标签直接打开对应项目，在添加任务的输入栏里直接设截止日期，少一次点击。
-场景三：专注工作，顺手记时间挑一个任务开始专注，三种计时模式按场景选：Pomodoro 适合需要硬切段的，Flowtime 适合进入状态后不想被固定间隔打断的。计时的时间会直接记在这个任务上，不用事后补录。
-休息提醒会在该停下时提醒你离开。v20.0.0 新增了专注或休息结束时的网页通知，桌面端还能用循环响铃做出闹钟式的提醒，避免戴着耳机错过。这段时间的记录会形成个人统计，可以看出自己在哪些类型的事上耗时多、节奏如何。
-
-场景四：结束一天，把工时交出去一天做完可以复盘，看看完成了哪些、时间花在哪。需要向公司交工时的话，时间统计和工作总结能直接导出，也可以把工作日志发送到 Jira、GitLab、OpenProject 或 Redmine——前面接进来的任务，在这里闭环。v20.0.0 起还多了每周五的周报汇总，导出时会包含已归档的项目，跨月的周也会归到一起，不用手工拼。
-
-四、适合谁 &#x2F; 不适合谁适合一个人做深度工作、需要把任务和耗时一起管的人；开发者尤其合适，GitHub、GitLab、Jira 这些任务源的支持很完整，写完直接回写工作日志；在意隐私和数据自主、不想数据过第三方服务器的人；需要统计工时、导出时间表的人。
-不太适合需要团队协作、多人分配和权限管理的团队——它从设计上就只服务一个人。如果只要一个极简清单、不愿在设置上花时间，它的功能密度可能会显得”重”。另外，如果你的工作高度依赖实时云同步和跨设备多人协同，它的同步方式（自建或 WebDAV）需要自己先搭好。
-值得一提的是项目已经相当成熟：2.4 万 star，从 2017 年持续迭代至今，v20.0.0 于 2026-11 发布，更新活跃。和同类商业工具的差别，官方 README 里列了一张对照（数据截至 2026 年 11 月）：
-
-
-
-
-Super Productivity
-Todoist
-TickTick
-Sunsama
-
-
-
-开源
-✅
-❌
-❌
-❌
-
-
-无需注册账号
-✅
-❌
-❌
-❌
-
-
-离线优先，数据留在本机
-✅
-❌
-❌
-❌
-
-
-任务计时 + 工时表导出
-✅
-❌
-⚠️
-⚠️
-
-
-专注计时与休息提醒
-✅
-❌
-✅
-✅
-
-
-日程与日历并排
-✅
-⚠️
-✅
-✅
-
-
-Jira &#x2F; GitHub &#x2F; GitLab 接入
-✅
-❌
-❌
-⚠️
-
-
-全部功能免费
-✅
-❌
-❌
-❌
-
-
-✅ 支持 · ⚠️ 部分支持或需付费 · ❌ 不支持
-五、获取与下载
-GitHub 仓库：https://github.com/super-productivity/super-productivity
-Releases 下载页：https://github.com/super-productivity/super-productivity/releases
-官网与文档：https://super-productivity.com
-版本：当前最新为 v20.0.0（2026-11-06 发布）
-安装方式：桌面端为安装包（Windows .exe、macOS .dmg、Linux .deb&#x2F;.rpm&#x2F;AppImage&#x2F;snap），安卓为 .apk，另有各平台应用商店；不想装软件可直接用网页版。
-
-各平台安装包（从 Releases 下载）：
-
-
-
-平台
-文件
-体积
-
-
-
-Windows x64
-Super-Productivity-Setup-x64.exe
-约 249 MB
-
-
-Windows ARM64
-Super-Productivity-Setup-arm64.exe
-约 249 MB
-
-
-macOS Apple Silicon
-superProductivity-arm64.dmg
-约 142 MB
-
-
-macOS Intel
-superProductivity-x64.dmg
-约 147 MB
-
-
-Linux
-superProductivity-amd64.deb
-约 110 MB
-
-
-Linux
-superProductivity-x86_64.AppImage
-约 136 MB
-
-
-Android
-app-play-release.apk
-约 23 MB
-
-
-更省事的安装渠道：Windows 可用微软应用商店，Linux 有 Flathub 和 Snap Store，安卓可从 Google Play 或 F-Droid 安装，iOS 有 App Store，还可以用 Obtainium 直接订阅 GitHub Release。
-网页版：https://app.super-productivity.com，浏览器打开即用，适合先体验再决定装不装桌面版。各平台具体说明建议看官方文档：下载与安装说明。
-从源码运行：技术栈是 Electron + Angular + TypeScript，用 npm 管理。仓库未声明 Node.js 版本下限，建议使用较新的 LTS 版本。
-git clone https://github.com/super-productivity/super-productivity.gitcd super-productivitynpm installnpm start        # 开发模式运行npm run dist     # 打包成各平台安装包
-
-
-如果你也在用 Super Productivity，欢迎在评论区聊聊你的任务和项目是怎么组织的，或者接入了哪些任务源。
-]]></content>
-      <tags>
-        <tag>资源库</tag>
-        <tag>软件推荐</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Hexo+GitHub 免费个人博客搭建完整指南</title>
     <url>/2026/07/31/Hexo-GitHub-%E5%85%8D%E8%B4%B9%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/</url>
     <content><![CDATA[Hexo+GitHub 免费个人博客搭建完整指南
@@ -467,6 +294,179 @@ git clone https://github.com/six486486/eDesktop.gitcd eDesktopnpm installnpm run
 打包成便携 ZIP 用 npm run package:portable。打包前先退出正在运行的 eDesktop，分发包不会包含个人数据。
 
 如果你也在用 eDesktop，欢迎在评论区聊聊你的桌面配置、小栖的模型选了哪个，或者遇到的踩坑经历。
+]]></content>
+      <tags>
+        <tag>资源库</tag>
+        <tag>软件推荐</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Super Productivity：不注册、不联网也能用，待办和时间记录一个开源工具全包了</title>
+    <url>/2026/11/21/Super-Productivity-%E5%BE%85%E5%8A%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/</url>
+    <content><![CDATA[
+一句话定位：把待办清单、时间记录和每日日程收进一个软件，离线优先、不用注册、数据全在本地，个人专注工作的开源效率工具。
+
+一、它是什么，为什么值得看管理一天的工作，往往要开两三个软件：一个记待办，一个记时间，再看眼日历排计划。更烦的是，主流的这类工具基本都要注册账号，数据放在别人的服务器上，想用高级功能还得开会员——功能是现成的，但总感觉被”租”着用。
+Super Productivity 就是冲着这个别扭来的。它是一个面向个人专注工作的效率工具，把待办清单、时间记录、每日日程规划三件事合成一套流程：记下任务、排到当天时间轴上、挑一个开始专注计时、一天结束复盘并导出工时。从 2017 年做到现在，MIT 开源、完全免费，所有功能都没有会员门槛。
+它明确不是给团队协作用的，定位就是”一个人的工作”。这一点反而让设计更纯粹：不用考虑权限、分配、看板协作那些复杂的东西，只管把你自己一天的事理顺。
+二、核心亮点
+不注册、不联网也能用，数据在自己手里：离线优先设计，不需要账号，不收集任何数据，所有内容默认留在本机。你决定数据存哪里——这是它和 Todoist、TickTick 这类工具最根本的区别，也是”自己的工具”和”租来的工具”的分界线。
+
+待办、计时、日程，一套流程串起来：记下任务 → 拖到当天时间轴 → 开始专注计时 → 结束复盘，四个动作在同一个界面里完成。日程视图会把任务和你的日历事件并排显示，一眼能看出时间够不够用，不用在任务软件和日历之间来回切。
+
+专注模式不止番茄钟：除了 Pomodoro，还有 Flowtime（流动计时）和普通倒计时三种模式可选。配合休息提醒（到点提醒你离开）、抗拖延功能和个人数据统计，帮你看清自己的工作习惯哪里需要调整——不只是计时，更像是在帮你养成节奏。
+
+从 Jira、GitHub 直接把任务拉进来：支持 Jira、GitHub、GitLab、Gitea、Trello、Linear、ClickUp、OpenProject、Redmine、Azure DevOps 等，能自动导入分配给你的任务，在本地排好细节，改完状态再自动写回工作日志，状态一变还会立刻通知你。开发者用起来基本不用手工搬任务。
+
+同步自己说了算，还能自己搭服务：除了 Dropbox 和 WebDAV，它有自己的 SuperSync 同步服务，端到端加密，密码只有你持有，还支持自己部署服务端。不想把数据交给第三方，这条路是通的。
+
+
+
+⚠️ 使用前提与避坑：Web 版功能有限制（离线、快捷键、桌面集成等方面不如桌面版），建议优先用桌面版或各平台原生应用。Windows 安装包体积较大，约 249 MB（Electron 应用，属正常体量）。接入 Jira、GitHub 等任务源需要对应服务的账号和网络。SuperSync 需要自己配置，也可以只用 WebDAV 或 Dropbox。界面完整支持简体中文，装好后在设置里切换即可。面向个人使用，没有团队协作功能——需要多人分配任务的话它不合适。
+
+三、实际体验：几个真实场景下面按官方文档和 v20.0.0 的更新说明整理，具体表现以你本机运行效果为准。
+先看一段完整的操作演示，从记任务到专注计时的过程：
+
+场景一：随手记下任务支持自然语言快速输入，打一句话就能把任务和时间一起设好。比如输入 Call Anna @tomorrow 3pm，日期和时间会自动识别并填进去，不用切输入框去挑日期。
+任务的整理维度比较全：子任务、项目、标签、颜色标记都能用。v20.0.0 还加入了智能列表和多标签筛选，视图编辑器重做，支持规则标签和置顶视图，找任务比之前更顺手。
+
+场景二：规划一天打开计划器，把今天要做的任务拖到时间轴上，任务会和日历事件并排显示。这样能直观看出哪些时段被会议占满、剩下的时间够不够排下手里的活，排不开时自然会暴露出来。
+看板方面，内置了 Kanban 和艾森豪威尔矩阵，也可以自己建看板。v20.0.0 起还能从任务的项目标签直接打开对应项目，在添加任务的输入栏里直接设截止日期，少一次点击。
+场景三：专注工作，顺手记时间挑一个任务开始专注，三种计时模式按场景选：Pomodoro 适合需要硬切段的，Flowtime 适合进入状态后不想被固定间隔打断的。计时的时间会直接记在这个任务上，不用事后补录。
+休息提醒会在该停下时提醒你离开。v20.0.0 新增了专注或休息结束时的网页通知，桌面端还能用循环响铃做出闹钟式的提醒，避免戴着耳机错过。这段时间的记录会形成个人统计，可以看出自己在哪些类型的事上耗时多、节奏如何。
+
+场景四：结束一天，把工时交出去一天做完可以复盘，看看完成了哪些、时间花在哪。需要向公司交工时的话，时间统计和工作总结能直接导出，也可以把工作日志发送到 Jira、GitLab、OpenProject 或 Redmine——前面接进来的任务，在这里闭环。v20.0.0 起还多了每周五的周报汇总，导出时会包含已归档的项目，跨月的周也会归到一起，不用手工拼。
+
+四、适合谁 &#x2F; 不适合谁适合一个人做深度工作、需要把任务和耗时一起管的人；开发者尤其合适，GitHub、GitLab、Jira 这些任务源的支持很完整，写完直接回写工作日志；在意隐私和数据自主、不想数据过第三方服务器的人；需要统计工时、导出时间表的人。
+不太适合需要团队协作、多人分配和权限管理的团队——它从设计上就只服务一个人。如果只要一个极简清单、不愿在设置上花时间，它的功能密度可能会显得”重”。另外，如果你的工作高度依赖实时云同步和跨设备多人协同，它的同步方式（自建或 WebDAV）需要自己先搭好。
+值得一提的是项目已经相当成熟：2.4 万 star，从 2017 年持续迭代至今，v20.0.0 于 2026-11 发布，更新活跃。和同类商业工具的差别，官方 README 里列了一张对照（数据截至 2026 年 11 月）：
+
+
+
+
+Super Productivity
+Todoist
+TickTick
+Sunsama
+
+
+
+开源
+✅
+❌
+❌
+❌
+
+
+无需注册账号
+✅
+❌
+❌
+❌
+
+
+离线优先，数据留在本机
+✅
+❌
+❌
+❌
+
+
+任务计时 + 工时表导出
+✅
+❌
+⚠️
+⚠️
+
+
+专注计时与休息提醒
+✅
+❌
+✅
+✅
+
+
+日程与日历并排
+✅
+⚠️
+✅
+✅
+
+
+Jira &#x2F; GitHub &#x2F; GitLab 接入
+✅
+❌
+❌
+⚠️
+
+
+全部功能免费
+✅
+❌
+❌
+❌
+
+
+✅ 支持 · ⚠️ 部分支持或需付费 · ❌ 不支持
+五、获取与下载
+GitHub 仓库：https://github.com/super-productivity/super-productivity
+Releases 下载页：https://github.com/super-productivity/super-productivity/releases
+官网与文档：https://super-productivity.com
+版本：当前最新为 v20.0.0（2026-11-06 发布）
+安装方式：桌面端为安装包（Windows .exe、macOS .dmg、Linux .deb&#x2F;.rpm&#x2F;AppImage&#x2F;snap），安卓为 .apk，另有各平台应用商店；不想装软件可直接用网页版。
+
+各平台安装包（从 Releases 下载）：
+
+
+
+平台
+文件
+体积
+
+
+
+Windows x64
+Super-Productivity-Setup-x64.exe
+约 249 MB
+
+
+Windows ARM64
+Super-Productivity-Setup-arm64.exe
+约 249 MB
+
+
+macOS Apple Silicon
+superProductivity-arm64.dmg
+约 142 MB
+
+
+macOS Intel
+superProductivity-x64.dmg
+约 147 MB
+
+
+Linux
+superProductivity-amd64.deb
+约 110 MB
+
+
+Linux
+superProductivity-x86_64.AppImage
+约 136 MB
+
+
+Android
+app-play-release.apk
+约 23 MB
+
+
+更省事的安装渠道：Windows 可用微软应用商店，Linux 有 Flathub 和 Snap Store，安卓可从 Google Play 或 F-Droid 安装，iOS 有 App Store，还可以用 Obtainium 直接订阅 GitHub Release。
+网页版：https://app.super-productivity.com，浏览器打开即用，适合先体验再决定装不装桌面版。各平台具体说明建议看官方文档：下载与安装说明。
+从源码运行：技术栈是 Electron + Angular + TypeScript，用 npm 管理。仓库未声明 Node.js 版本下限，建议使用较新的 LTS 版本。
+git clone https://github.com/super-productivity/super-productivity.gitcd super-productivitynpm installnpm start        # 开发模式运行npm run dist     # 打包成各平台安装包
+
+
+如果你也在用 Super Productivity，欢迎在评论区聊聊你的任务和项目是怎么组织的，或者接入了哪些任务源。
 ]]></content>
       <tags>
         <tag>资源库</tag>
