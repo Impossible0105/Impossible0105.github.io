@@ -63,7 +63,8 @@
         var panel = document.querySelector('[data-gp-tab-panel="' + name + '"]');
         if (panel) {
           Array.prototype.forEach.call(panel.querySelectorAll('[data-gp-tab-item]'), function (item) {
-            item.style.display = item.getAttribute('data-gp-tab-item') === value ? '' : 'none';
+            var tokens = (item.getAttribute('data-gp-tab-item') || '').split(/\s+/);
+            item.style.display = tokens.indexOf(value) > -1 ? '' : 'none';
           });
         }
       }
