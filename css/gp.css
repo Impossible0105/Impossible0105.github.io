@@ -169,53 +169,6 @@ aside.rc-sidebar {
 .gp-side-social a:hover { color: var(--gp-green); border-color: var(--gp-green-line); background: var(--gp-green-bg); }
 .gp-side-copy { margin: 10px 0 0; text-align: center; font-size: 10.5px; color: var(--gp-faint); }
 
-/* Compact theme picker inside the sidebar */
-.rc-themepicker { position: relative; width: 100%; }
-.rc-themepicker-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--gp-line);
-  border-radius: 8px;
-  background: var(--gp-card);
-  color: var(--gp-fg);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.rc-themepicker-menu {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  display: block !important;
-  max-height: 220px;
-  overflow-y: auto;
-  padding: 5px;
-  border: 1px solid var(--gp-line);
-  border-radius: 10px;
-  background: var(--gp-card);
-  box-shadow: var(--gp-shadow-hover);
-  z-index: 70;
-}
-.gp-side .rc-themepicker-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 7px 9px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--gp-muted);
-  font-size: 12px;
-  cursor: pointer;
-}
-.gp-side .rc-themepicker-item:hover,
-.gp-side .rc-themepicker-item.is-active { color: var(--gp-green); background: var(--gp-green-bg); }
-
 /* ============================ Top bar ============================ */
 .gp-topbar {
   position: fixed;
@@ -415,6 +368,17 @@ aside.rc-sidebar {
 }
 .gp-pill:hover { color: var(--gp-fg); }
 .gp-pill.is-active { color: #fff !important; background: var(--gp-active) !important; box-shadow: 0 2px 6px rgba(89, 97, 249, .35); }
+.gp-sec-tabs--static { background: transparent; padding: 0; gap: 6px; overflow: visible; }
+.gp-pill--static {
+  padding: 4px 10px;
+  border: 1px solid var(--gp-line);
+  border-radius: 9999px;
+  background: var(--gp-card);
+  color: var(--gp-muted);
+  font-size: 11.5px;
+  cursor: default;
+}
+.gp-sec-count { margin-left: auto; color: var(--gp-faint); font-size: 11.5px; white-space: nowrap; }
 .gp-more { margin-left: auto; color: var(--gp-green); font-size: 12.5px; font-weight: 650; white-space: nowrap; }
 .gp-more:hover { color: var(--gp-fg); }
 .gp-empty { padding: 20px; text-align: center; color: var(--gp-faint); font-size: 13px; }
@@ -469,6 +433,7 @@ aside.rc-sidebar {
 
 /* ============================ Project cards ============================ */
 .gp-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gp-card-grid--auto { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .gp-card {
   display: flex;
   align-items: flex-start;
