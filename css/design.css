@@ -199,7 +199,7 @@ h1, h2, h3, h4, .rc-serif {
 /* Cover card: image 70% + intro 30%, no meta/excerpt/tags.
    Set `cover:` in a post's front matter to opt in. */
 .rc-card--cover {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
 }
 .rc-card--cover .rc-card-cover {
@@ -227,11 +227,7 @@ h1, h2, h3, h4, .rc-serif {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
-  transition: transform 0.5s var(--rc-ease);
-}
-.rc-card:hover .rc-card-cover img {
-  transform: scale(1.04);
+  object-fit: contain;
 }
 
 /* Hover emphasis: a card the cursor is over pops with a stronger accent border,
