@@ -67,9 +67,15 @@ body.gp-body {
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
 
-/* Hide the base theme's decorative overlays and old navigation */
+/* Hide the base theme's decorative overlays, old navigation and cookie banner */
 .rc-cloud, .rc-spotlight, .rc-progress, .rc-nav,
-.rc-nav-widget, .rc-themepicker-menu { display: none !important; }
+.rc-nav-widget, .rc-themepicker-menu, .rc-cookie { display: none !important; }
+
+/* The base theme forces a serif stack on headings — GitHubPlay is sans-serif. */
+.gp-hero-title, .gp-hero-subtitle, .gp-sec-title, .gp-card-title,
+.gp-news-title, .gp-main .rc-section-title {
+  font-family: Inter, "SF Pro Display", "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+}
 
 /* ============================ Sidebar ============================ */
 aside.rc-sidebar {
