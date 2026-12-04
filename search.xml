@@ -1,6 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>Super Productivity: 平替Microsoft ToDo开源待办和时间记录工具</title>
+    <url>/2026/11/21/Super-Productivity-%E5%BE%85%E5%8A%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/</url>
+    <content><![CDATA[
+一句话定位：把待办清单、时间记录和每日日程收进一个软件，离线优先、不用注册、数据全在本地，个人专注工作的开源效率工具。
+
+一、它是什么，为什么值得看管理一天的工作，往往要开两三个软件：一个记待办，一个记时间，再看眼日历排计划。更烦的是，主流的这类工具基本都要注册账号，数据放在别人的服务器上，想用高级功能还得开会员——功能是现成的，但总感觉被”租”着用。
+Super Productivity 就是冲着这个别扭来的。它是一个面向个人专注工作的效率工具，把待办清单、时间记录、每日日程规划三件事合成一套流程：记下任务、排到当天时间轴上、挑一个开始专注计时、一天结束复盘并导出工时。从 2017 年做到现在，MIT 开源、完全免费，所有功能都没有会员门槛。
+它明确不是给团队协作用的，定位就是”一个人的工作”。这一点反而让设计更纯粹：不用考虑权限、分配、看板协作那些复杂的东西，只管把你自己一天的事理顺。
+二、核心亮点
+不注册、不联网也能用，数据在自己手里：离线优先设计，不需要账号，不收集任何数据，所有内容默认留在本机。你决定数据存哪里——这是它和 Todoist、TickTick 这类工具最根本的区别，也是”自己的工具”和”租来的工具”的分界线。
+
+待办、计时、日程，一套流程串起来：记下任务 → 拖到当天时间轴 → 开始专注计时 → 结束复盘，四个动作在同一个界面里完成。日程视图会把任务和你的日历事件并排显示，一眼能看出时间够不够用，不用在任务软件和日历之间来回切。
+
+专注模式不止番茄钟：除了 Pomodoro，还有 Flowtime（流动计时）和普通倒计时三种模式可选。配合休息提醒（到点提醒你离开）、抗拖延功能和个人数据统计，帮你看清自己的工作习惯哪里需要调整——不只是计时，更像是在帮你养成节奏。
+
+从 Jira、GitHub 直接把任务拉进来：支持 Jira、GitHub、GitLab、Gitea、Trello、Linear、ClickUp、OpenProject、Redmine、Azure DevOps 等，能自动导入分配给你的任务，在本地排好细节，改完状态再自动写回工作日志，状态一变还会立刻通知你。开发者用起来基本不用手工搬任务。
+
+同步自己说了算，还能自己搭服务：除了 Dropbox 和 WebDAV，它有自己的 SuperSync 同步服务，端到端加密，密码只有你持有，还支持自己部署服务端。不想把数据交给第三方，这条路是通的。
+
+
+
+⚠️ 使用前提与避坑：Web 版功能有限制（离线、快捷键、桌面集成等方面不如桌面版），建议优先用桌面版或各平台原生应用。Windows 安装包体积较大，约 249 MB（Electron 应用，属正常体量）。接入 Jira、GitHub 等任务源需要对应服务的账号和网络。SuperSync 需要自己配置，也可以只用 WebDAV 或 Dropbox。界面完整支持简体中文，装好后在设置里切换即可。面向个人使用，没有团队协作功能——需要多人分配任务的话它不合适。
+
+三、实际体验：几个真实场景下面按官方文档和 v20.0.0 的更新说明整理，具体表现以你本机运行效果为准。
+先看一段完整的操作演示，从记任务到专注计时的过程：
+
+场景一：随手记下任务支持自然语言快速输入，打一句话就能把任务和时间一起设好。比如输入 Call Anna @tomorrow 3pm，日期和时间会自动识别并填进去，不用切输入框去挑日期。
+任务的整理维度比较全：子任务、项目、标签、颜色标记都能用。v20.0.0 还加入了智能列表和多标签筛选，视图编辑器重做，支持规则标签和置顶视图，找任务比之前更顺手。
+
+场景二：规划一天打开计划器，把今天要做的任务拖到时间轴上，任务会和日历事件并排显示。这样能直观看出哪些时段被会议占满、剩下的时间够不够排下手里的活，排不开时自然会暴露出来。
+看板方面，内置了 Kanban 和艾森豪威尔矩阵，也可以自己建看板。v20.0.0 起还能从任务的项目标签直接打开对应项目，在添加任务的输入栏里直接设截止日期，少一次点击。
+场景三：专注工作，顺手记时间挑一个任务开始专注，三种计时模式按场景选：Pomodoro 适合需要硬切段的，Flowtime 适合进入状态后不想被固定间隔打断的。计时的时间会直接记在这个任务上，不用事后补录。
+休息提醒会在该停下时提醒你离开。v20.0.0 新增了专注或休息结束时的网页通知，桌面端还能用循环响铃做出闹钟式的提醒，避免戴着耳机错过。这段时间的记录会形成个人统计，可以看出自己在哪些类型的事上耗时多、节奏如何。
+
+场景四：结束一天，把工时交出去一天做完可以复盘，看看完成了哪些、时间花在哪。需要向公司交工时的话，时间统计和工作总结能直接导出，也可以把工作日志发送到 Jira、GitLab、OpenProject 或 Redmine——前面接进来的任务，在这里闭环。v20.0.0 起还多了每周五的周报汇总，导出时会包含已归档的项目，跨月的周也会归到一起，不用手工拼。
+
+四、适合谁 &#x2F; 不适合谁适合一个人做深度工作、需要把任务和耗时一起管的人；开发者尤其合适，GitHub、GitLab、Jira 这些任务源的支持很完整，写完直接回写工作日志；在意隐私和数据自主、不想数据过第三方服务器的人；需要统计工时、导出时间表的人。
+不太适合需要团队协作、多人分配和权限管理的团队——它从设计上就只服务一个人。如果只要一个极简清单、不愿在设置上花时间，它的功能密度可能会显得”重”。另外，如果你的工作高度依赖实时云同步和跨设备多人协同，它的同步方式（自建或 WebDAV）需要自己先搭好。
+值得一提的是项目已经相当成熟：2.4 万 star，从 2017 年持续迭代至今，v20.0.0 于 2026-11 发布，更新活跃。和同类商业工具的差别，官方 README 里列了一张对照（数据截至 2026 年 11 月）：
+
+
+
+
+Super Productivity
+Todoist
+TickTick
+Sunsama
+
+
+
+开源
+✅
+❌
+❌
+❌
+
+
+无需注册账号
+✅
+❌
+❌
+❌
+
+
+离线优先，数据留在本机
+✅
+❌
+❌
+❌
+
+
+任务计时 + 工时表导出
+✅
+❌
+⚠️
+⚠️
+
+
+专注计时与休息提醒
+✅
+❌
+✅
+✅
+
+
+日程与日历并排
+✅
+⚠️
+✅
+✅
+
+
+Jira &#x2F; GitHub &#x2F; GitLab 接入
+✅
+❌
+❌
+⚠️
+
+
+全部功能免费
+✅
+❌
+❌
+❌
+
+
+✅ 支持 · ⚠️ 部分支持或需付费 · ❌ 不支持
+五、获取与下载
+GitHub 仓库：https://github.com/super-productivity/super-productivity
+Releases 下载页：https://github.com/super-productivity/super-productivity/releases
+官网与文档：https://super-productivity.com
+版本：当前最新为 v20.0.0（2026-11-06 发布）
+安装方式：桌面端为安装包（Windows .exe、macOS .dmg、Linux .deb&#x2F;.rpm&#x2F;AppImage&#x2F;snap），安卓为 .apk，另有各平台应用商店；不想装软件可直接用网页版。
+
+各平台安装包（从 Releases 下载）：
+
+
+
+平台
+文件
+体积
+
+
+
+Windows x64
+Super-Productivity-Setup-x64.exe
+约 249 MB
+
+
+Windows ARM64
+Super-Productivity-Setup-arm64.exe
+约 249 MB
+
+
+macOS Apple Silicon
+superProductivity-arm64.dmg
+约 142 MB
+
+
+macOS Intel
+superProductivity-x64.dmg
+约 147 MB
+
+
+Linux
+superProductivity-amd64.deb
+约 110 MB
+
+
+Linux
+superProductivity-x86_64.AppImage
+约 136 MB
+
+
+Android
+app-play-release.apk
+约 23 MB
+
+
+更省事的安装渠道：Windows 可用微软应用商店，Linux 有 Flathub 和 Snap Store，安卓可从 Google Play 或 F-Droid 安装，iOS 有 App Store，还可以用 Obtainium 直接订阅 GitHub Release。
+网页版：https://app.super-productivity.com，浏览器打开即用，适合先体验再决定装不装桌面版。各平台具体说明建议看官方文档：下载与安装说明。
+从源码运行：技术栈是 Electron + Angular + TypeScript，用 npm 管理。仓库未声明 Node.js 版本下限，建议使用较新的 LTS 版本。
+git clone https://github.com/super-productivity/super-productivity.gitcd super-productivitynpm installnpm start        # 开发模式运行npm run dist     # 打包成各平台安装包
+
+
+如果你也在用 Super Productivity，欢迎在评论区聊聊你的任务和项目是怎么组织的，或者接入了哪些任务源。
+]]></content>
+      <tags>
+        <tag>资源库</tag>
+        <tag>软件推荐</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>Hexo+GitHub 免费个人博客搭建完整指南</title>
     <url>/2026/07/31/Hexo-GitHub-%E5%85%8D%E8%B4%B9%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/</url>
     <content><![CDATA[Hexo+GitHub 免费个人博客搭建完整指南
@@ -237,6 +410,157 @@ npm 源慢
 ]]></content>
   </entry>
   <entry>
+    <title>Mister Download Manager：免费开源的 IDM 平替，32 线程下载还能管种子和网盘</title>
+    <url>/2026/12/04/Mister-Download-Manager-%E5%85%8D%E8%B4%B9%E5%BC%80%E6%BA%90%E7%9A%84IDM%E5%B9%B3%E6%9B%BF/</url>
+    <content><![CDATA[
+一句话定位：把 IDM 熟悉的界面重新做一遍，免费开源、多线程加速、断点续传，还把种子、视频和网盘直链收进同一个下载列表。
+
+一、它是什么，为什么值得看Internet Download Manager（IDM）是很多人的下载工具首选，加速稳、续传可靠，但它是收费软件，界面也多年没怎么变。Mister Download Manager（下面简称 MDM）就是照着 IDM 的手感重做的一个替代品：免费、开源，基于 Rust 编写，目前版本 0.5.2，安装包只有 17.1 MB。
+它的目标不是”另起炉灶做一个新工具”，而是”你熟悉的下载管理器，重新打造，速度更快”——常用设置的位置和交互方式尽量和 IDM 对齐，用惯 IDM 的人几乎可以零成本上手。在此基础上，它又补上了 IDM 没有的几样东西：种子下载、网页视频下载、网盘直链解析、服务器模式和 AI 助手接口。
+项目在 GitHub 上累计下载超过 78 万次，Chrome 扩展 40 万+ 用户、5.0 分，Firefox 扩展 1.4 万+ 日活、4.9 分。2026 年 11 月还拿到过 Trendshift 的 Rust 语言仓库当日&#x2F;当周第一。
+二、核心亮点
+多线程加速 + 崩溃续传，文件切到最后一个字节：单个文件最多拆成 32 个连接同时下载，断线或崩溃后从中断处接着下，不用重头再来。官方还做了一个回环基准测试：同一台电脑上从本地测试服务器下载 1 GiB，MDM 约 1.0 秒，IDM 6.42 约 5.5 秒，约 5.4 倍差距（交替运行取中位数）。需要说明的是，这是回环测试，测的是程序自身速度，不是你的网速，实际提速还取决于目标服务器允许多少连接。
+
+种子、视频、普通文件，同一个列表里管：磁力链接和 .torrent 文件可以像普通任务一样排队、限速、定时，下载前能勾选要哪些文件，还能逐块看进度。网页视频只要粘贴页面地址，就能从 YouTube、Vimeo、TikTok 等上千个站点里选画质，最高 4K。
+
+浏览器扩展接管下载：在 Chrome、Edge、Brave、Opera、Vivaldi 或 Firefox 里点击的下载会直接送进 MDM，连登录信息（Cookie）一起带过去，需要登录才能下的文件不用再手工复制链接。
+
+把 IDM 用户习惯的位置原样保留：连接数、代理、下载文件夹、提示音这些设置，都放在 IDM 用户第一眼会去找的地方。还支持从 IDM 导入下载列表，每条任务连地址和引用页、Cookie 都在。界面有 9 种主题（浅色&#x2F;深色、经典、Aqua 等），也能直接改文本文件自定义。
+
+不止桌面端：服务器模式、远程控制、AI 助手：可以在 NAS、Docker、Unraid 上跑无界面版，用手机或浏览器管理；在手机上粘贴链接，电脑就开始下载，家里任何地方都能查看和暂停。命令行工具带 JSON 输出和本地 API，Claude、Cursor、VS Code 等 MCP 助手也能列出、添加、暂停和恢复下载。0.6.0 版还会加入 aria2 RPC，让 AriaNg、NAS 工具原有配置直接对接。
+
+
+
+⚠️ 使用前提与避坑：macOS 版目前是实验性构建（Apple Silicon 和 Intel 都有，但官方明确标注 experimental），主力机建议还是用 Windows 或 Linux。网盘直链解析功能需要你自己有 Real-Debrid &#x2F; AllDebrid &#x2F; Premiumize &#x2F; Mega-Debrid 等付费账号，MDM 只是帮你解析后下载。下载视频和种子时请遵守当地法律和网站条款，只用于你有权获取的内容。项目仍在 0.x 阶段，共 28 项功能全部免费，0.6.0 还会再加 1 项，功能迭代快，遇到边界问题建议直接提 Issue。
+
+三、实际体验：几个真实场景下面按官网的功能页整理，具体表现以你本机运行效果为准。官方还提供了一段 1 分多钟的演示，涵盖页面下载、浏览器扩展、种子文件选择下载和实时切换主题：
+
+场景一：日常下载，先看每个连接主界面和 IDM 一样按任务列表组织，浅色&#x2F;深色主题随手切换。下载时能看到每个连接的实时进度、速度和剩余时间，这是判断”是不是真在多线程跑”最直观的地方。
+
+场景二：大文件，崩了也不怕大文件被切成多个连接同时下，中途断电、蓝屏、强制关机，重启后接着下。配合速度限制器，可以设一个总限速，或者给单个文件单独限速——白天限速不影响工作，晚上离开时全速跑。
+
+场景三：种子和视频，不用再开第二个软件磁力链接或 .torrent 拖进来，和其他下载排在同一个列表里。种子任务可以挑选文件、逐块看进度；视频任务粘贴网页地址后选画质，最高 4K。下载完成的 ZIP、TAR 会自动解压，7z&#x2F;RAR 借助 7-Zip，分卷包会等全部下完再解。
+
+
+场景四：让下载在夜里自己跑计划程序可以设成”凌晨 2 点开始、早上 7 点前停止，下完自动关机”，配合队列每次只跑少量任务。按文件类型自动分类到不同文件夹，”已完成&#x2F;未完成”一键切换。下载完还能粘贴网站给出的校验和，让 MDM 告诉你文件是否匹配。
+
+场景五：选项还在你熟悉的位置连接、代理、文件夹、声音这些设置项的位置沿用了 IDM 的习惯。支持系统代理、自己的代理、SOCKS 代理或网络的自动配置脚本；所有连接也可以强制走某块网络适配器，适配器断开就暂停。界面语言跟随系统，支持 87 种语言和从右到左排版（阿拉伯语、希伯来语、波斯语、乌尔都语）。
+
+
+四、适合谁 &#x2F; 不适合谁适合用惯 IDM、想要一个免费开源平替的人；需要在同一列表里同时管普通文件、种子和网页视频的人；希望下载任务能在 NAS 上无人值守运行、或用手机远程下发链接的人；在意多语言和无障碍支持（支持讲述人和 NVDA，全部操作可键盘完成）的用户。
+不太适合只偶尔下个小文件、系统自带浏览器下载就够用的人——MDM 的功能密度对轻度用户偏重。macOS 用户要注意目前只有实验性构建。需要团队协作或云同步的场景它也不涉及，定位就是单机下载管理器。
+和 IDM 的简要对照：
+
+
+
+
+Mister Download Manager
+Internet Download Manager
+
+
+
+价格
+免费、开源
+收费
+
+
+多线程 &#x2F; 断点续传
+✅ 最多 32 连接
+✅
+
+
+种子下载
+✅ 内置
+❌
+
+
+网页视频下载
+✅ 最高 4K
+✅
+
+
+网盘直链解析
+✅ 需第三方 Debrid 账号
+❌
+
+
+服务器模式 &#x2F; 远程控制
+✅
+❌
+
+
+浏览器扩展
+✅ Chrome &#x2F; Firefox 等
+✅
+
+
+界面语言
+87 种，含 RTL
+多种
+
+
+平台
+Win &#x2F; macOS(实验) &#x2F; Linux
+Windows
+
+
+✅ 支持 · ❌ 不支持
+五、获取与下载
+GitHub 仓库：https://github.com/anefzaoui/misterdownloadmanager
+官网：https://misterdownloadmanager.com/zh-hans/
+版本：当前最新为 v0.5.2，安装包约 17.1 MB
+支持平台：Windows 10 &#x2F; 11（安装版 + 便携版）；macOS Apple Silicon &#x2F; Intel（实验性）；Linux（AppImage、.deb、.rpm）
+
+直接下载（官方 GitHub Release）：
+
+
+
+平台
+文件
+说明
+
+
+
+Windows 安装版
+MisterDownloadManager-0.5.2-setup.exe
+Windows 10 &#x2F; 11
+
+
+Windows 便携版
+MisterDownloadManager-0.5.2-portable.zip
+放文件夹或 U 盘里运行
+
+
+macOS Apple Silicon
+...-macos-arm64-experimental.dmg
+实验性
+
+
+macOS Intel
+...-macos-x86_64-experimental.dmg
+实验性
+
+
+Linux AppImage
+...-linux-x86_64.AppImage
+通吃各发行版
+
+
+Linux 包
+.deb &#x2F; .rpm
+Debian、Ubuntu、Fedora、openSUSE
+
+
+官网下载页列出了全部文件、扩展名和校验和：https://misterdownloadmanager.com/zh-hans/download.html。浏览器扩展可从 Chrome Web Store 和 Firefox Add-ons 搜索”Mister Download Manager”安装。
+
+如果你也在用 MDM，欢迎在评论区聊聊你从 IDM 迁移过来的体验，或者种子、网盘直链这些功能用得顺不顺手。
+]]></content>
+      <tags>
+        <tag>资源库</tag>
+        <tag>软件推荐</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>eDesktop：桌面越堆越乱？让这只小猫帮你整理，顺便管起待办和专注</title>
     <url>/2026/11/21/eDesktop-%E6%A1%8C%E9%9D%A2%E6%95%B4%E7%90%86%E4%B8%8E%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/</url>
     <content><![CDATA[
@@ -294,179 +618,6 @@ git clone https://github.com/six486486/eDesktop.gitcd eDesktopnpm installnpm run
 打包成便携 ZIP 用 npm run package:portable。打包前先退出正在运行的 eDesktop，分发包不会包含个人数据。
 
 如果你也在用 eDesktop，欢迎在评论区聊聊你的桌面配置、小栖的模型选了哪个，或者遇到的踩坑经历。
-]]></content>
-      <tags>
-        <tag>资源库</tag>
-        <tag>软件推荐</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Super Productivity: 平替Microsoft ToDo开源待办和时间记录工具</title>
-    <url>/2026/11/21/Super-Productivity-%E5%BE%85%E5%8A%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E7%AE%A1%E7%90%86%E5%B7%A5%E5%85%B7/</url>
-    <content><![CDATA[
-一句话定位：把待办清单、时间记录和每日日程收进一个软件，离线优先、不用注册、数据全在本地，个人专注工作的开源效率工具。
-
-一、它是什么，为什么值得看管理一天的工作，往往要开两三个软件：一个记待办，一个记时间，再看眼日历排计划。更烦的是，主流的这类工具基本都要注册账号，数据放在别人的服务器上，想用高级功能还得开会员——功能是现成的，但总感觉被”租”着用。
-Super Productivity 就是冲着这个别扭来的。它是一个面向个人专注工作的效率工具，把待办清单、时间记录、每日日程规划三件事合成一套流程：记下任务、排到当天时间轴上、挑一个开始专注计时、一天结束复盘并导出工时。从 2017 年做到现在，MIT 开源、完全免费，所有功能都没有会员门槛。
-它明确不是给团队协作用的，定位就是”一个人的工作”。这一点反而让设计更纯粹：不用考虑权限、分配、看板协作那些复杂的东西，只管把你自己一天的事理顺。
-二、核心亮点
-不注册、不联网也能用，数据在自己手里：离线优先设计，不需要账号，不收集任何数据，所有内容默认留在本机。你决定数据存哪里——这是它和 Todoist、TickTick 这类工具最根本的区别，也是”自己的工具”和”租来的工具”的分界线。
-
-待办、计时、日程，一套流程串起来：记下任务 → 拖到当天时间轴 → 开始专注计时 → 结束复盘，四个动作在同一个界面里完成。日程视图会把任务和你的日历事件并排显示，一眼能看出时间够不够用，不用在任务软件和日历之间来回切。
-
-专注模式不止番茄钟：除了 Pomodoro，还有 Flowtime（流动计时）和普通倒计时三种模式可选。配合休息提醒（到点提醒你离开）、抗拖延功能和个人数据统计，帮你看清自己的工作习惯哪里需要调整——不只是计时，更像是在帮你养成节奏。
-
-从 Jira、GitHub 直接把任务拉进来：支持 Jira、GitHub、GitLab、Gitea、Trello、Linear、ClickUp、OpenProject、Redmine、Azure DevOps 等，能自动导入分配给你的任务，在本地排好细节，改完状态再自动写回工作日志，状态一变还会立刻通知你。开发者用起来基本不用手工搬任务。
-
-同步自己说了算，还能自己搭服务：除了 Dropbox 和 WebDAV，它有自己的 SuperSync 同步服务，端到端加密，密码只有你持有，还支持自己部署服务端。不想把数据交给第三方，这条路是通的。
-
-
-
-⚠️ 使用前提与避坑：Web 版功能有限制（离线、快捷键、桌面集成等方面不如桌面版），建议优先用桌面版或各平台原生应用。Windows 安装包体积较大，约 249 MB（Electron 应用，属正常体量）。接入 Jira、GitHub 等任务源需要对应服务的账号和网络。SuperSync 需要自己配置，也可以只用 WebDAV 或 Dropbox。界面完整支持简体中文，装好后在设置里切换即可。面向个人使用，没有团队协作功能——需要多人分配任务的话它不合适。
-
-三、实际体验：几个真实场景下面按官方文档和 v20.0.0 的更新说明整理，具体表现以你本机运行效果为准。
-先看一段完整的操作演示，从记任务到专注计时的过程：
-
-场景一：随手记下任务支持自然语言快速输入，打一句话就能把任务和时间一起设好。比如输入 Call Anna @tomorrow 3pm，日期和时间会自动识别并填进去，不用切输入框去挑日期。
-任务的整理维度比较全：子任务、项目、标签、颜色标记都能用。v20.0.0 还加入了智能列表和多标签筛选，视图编辑器重做，支持规则标签和置顶视图，找任务比之前更顺手。
-
-场景二：规划一天打开计划器，把今天要做的任务拖到时间轴上，任务会和日历事件并排显示。这样能直观看出哪些时段被会议占满、剩下的时间够不够排下手里的活，排不开时自然会暴露出来。
-看板方面，内置了 Kanban 和艾森豪威尔矩阵，也可以自己建看板。v20.0.0 起还能从任务的项目标签直接打开对应项目，在添加任务的输入栏里直接设截止日期，少一次点击。
-场景三：专注工作，顺手记时间挑一个任务开始专注，三种计时模式按场景选：Pomodoro 适合需要硬切段的，Flowtime 适合进入状态后不想被固定间隔打断的。计时的时间会直接记在这个任务上，不用事后补录。
-休息提醒会在该停下时提醒你离开。v20.0.0 新增了专注或休息结束时的网页通知，桌面端还能用循环响铃做出闹钟式的提醒，避免戴着耳机错过。这段时间的记录会形成个人统计，可以看出自己在哪些类型的事上耗时多、节奏如何。
-
-场景四：结束一天，把工时交出去一天做完可以复盘，看看完成了哪些、时间花在哪。需要向公司交工时的话，时间统计和工作总结能直接导出，也可以把工作日志发送到 Jira、GitLab、OpenProject 或 Redmine——前面接进来的任务，在这里闭环。v20.0.0 起还多了每周五的周报汇总，导出时会包含已归档的项目，跨月的周也会归到一起，不用手工拼。
-
-四、适合谁 &#x2F; 不适合谁适合一个人做深度工作、需要把任务和耗时一起管的人；开发者尤其合适，GitHub、GitLab、Jira 这些任务源的支持很完整，写完直接回写工作日志；在意隐私和数据自主、不想数据过第三方服务器的人；需要统计工时、导出时间表的人。
-不太适合需要团队协作、多人分配和权限管理的团队——它从设计上就只服务一个人。如果只要一个极简清单、不愿在设置上花时间，它的功能密度可能会显得”重”。另外，如果你的工作高度依赖实时云同步和跨设备多人协同，它的同步方式（自建或 WebDAV）需要自己先搭好。
-值得一提的是项目已经相当成熟：2.4 万 star，从 2017 年持续迭代至今，v20.0.0 于 2026-11 发布，更新活跃。和同类商业工具的差别，官方 README 里列了一张对照（数据截至 2026 年 11 月）：
-
-
-
-
-Super Productivity
-Todoist
-TickTick
-Sunsama
-
-
-
-开源
-✅
-❌
-❌
-❌
-
-
-无需注册账号
-✅
-❌
-❌
-❌
-
-
-离线优先，数据留在本机
-✅
-❌
-❌
-❌
-
-
-任务计时 + 工时表导出
-✅
-❌
-⚠️
-⚠️
-
-
-专注计时与休息提醒
-✅
-❌
-✅
-✅
-
-
-日程与日历并排
-✅
-⚠️
-✅
-✅
-
-
-Jira &#x2F; GitHub &#x2F; GitLab 接入
-✅
-❌
-❌
-⚠️
-
-
-全部功能免费
-✅
-❌
-❌
-❌
-
-
-✅ 支持 · ⚠️ 部分支持或需付费 · ❌ 不支持
-五、获取与下载
-GitHub 仓库：https://github.com/super-productivity/super-productivity
-Releases 下载页：https://github.com/super-productivity/super-productivity/releases
-官网与文档：https://super-productivity.com
-版本：当前最新为 v20.0.0（2026-11-06 发布）
-安装方式：桌面端为安装包（Windows .exe、macOS .dmg、Linux .deb&#x2F;.rpm&#x2F;AppImage&#x2F;snap），安卓为 .apk，另有各平台应用商店；不想装软件可直接用网页版。
-
-各平台安装包（从 Releases 下载）：
-
-
-
-平台
-文件
-体积
-
-
-
-Windows x64
-Super-Productivity-Setup-x64.exe
-约 249 MB
-
-
-Windows ARM64
-Super-Productivity-Setup-arm64.exe
-约 249 MB
-
-
-macOS Apple Silicon
-superProductivity-arm64.dmg
-约 142 MB
-
-
-macOS Intel
-superProductivity-x64.dmg
-约 147 MB
-
-
-Linux
-superProductivity-amd64.deb
-约 110 MB
-
-
-Linux
-superProductivity-x86_64.AppImage
-约 136 MB
-
-
-Android
-app-play-release.apk
-约 23 MB
-
-
-更省事的安装渠道：Windows 可用微软应用商店，Linux 有 Flathub 和 Snap Store，安卓可从 Google Play 或 F-Droid 安装，iOS 有 App Store，还可以用 Obtainium 直接订阅 GitHub Release。
-网页版：https://app.super-productivity.com，浏览器打开即用，适合先体验再决定装不装桌面版。各平台具体说明建议看官方文档：下载与安装说明。
-从源码运行：技术栈是 Electron + Angular + TypeScript，用 npm 管理。仓库未声明 Node.js 版本下限，建议使用较新的 LTS 版本。
-git clone https://github.com/super-productivity/super-productivity.gitcd super-productivitynpm installnpm start        # 开发模式运行npm run dist     # 打包成各平台安装包
-
-
-如果你也在用 Super Productivity，欢迎在评论区聊聊你的任务和项目是怎么组织的，或者接入了哪些任务源。
 ]]></content>
       <tags>
         <tag>资源库</tag>
